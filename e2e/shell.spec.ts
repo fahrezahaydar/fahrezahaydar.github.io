@@ -149,6 +149,8 @@ const AXE_PAGES = [
   { path: '/id/', label: 'home id' },
   { path: '/en/about/', label: 'about en' },
   { path: '/id/about/', label: 'about id' },
+  { path: '/en/projects/', label: 'projects en' },
+  { path: '/id/projects/', label: 'projects id' },
   { path: '/en/preview/', label: 'preview en' },
   { path: '/id/preview/', label: 'preview id' },
 ] as const;
