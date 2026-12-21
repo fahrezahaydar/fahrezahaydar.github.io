@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { hasLocale } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { inter, spaceGrotesk } from '@/lib/fonts';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { themeBootScript } from '@/lib/theme';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SkipLink } from '@/components/layout/SkipLink';
 
 export const dynamicParams = false;
 
@@ -43,6 +46,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const [messages, tNav] = await Promise.all([
+    getMessages(),
+    getTranslations({ locale, namespace: 'Nav' }),
+  ]);
 
   return (
     <html
@@ -57,7 +64,21 @@ export default async function LocaleLayout({
         <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col bg-background">
+        <NextIntlClientProvider
+          locale={locale}
+          messages={messages}
+          timeZone="Asia/Jakarta"
+          now={new Date()}
+        >
+          <SkipLink label={tNav('skipToContent')} />
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }

@@ -18,20 +18,20 @@ type PageStubProps = {
 };
 
 /**
- * Temporary M2 placeholder. Confirms content layer + metadata wiring per
- * locale; replaced by the real page sections in M4–M5.
+ * Temporary placeholder for page bodies (replaced by real sections in M4–M5).
+ * Renders inside the M3 shell (header / main / footer).
  */
 export async function PageStub({ route, title, description }: PageStubProps) {
   const locale = await getLocale();
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-narrow flex-col gap-10 px-5 py-12 md:px-10">
+    <div className="mx-auto flex w-full max-w-narrow flex-col gap-10 px-5 py-12 md:px-10">
       <header className="flex flex-col gap-3 border-b border-border pb-8">
-        <p className="text-label-caps text-accent-text uppercase">M2 content layer</p>
+        <p className="text-label-caps text-accent-text uppercase">M2 content layer · M3 shell</p>
         <h1 className="font-display text-mobile-display text-text-primary md:text-display-lg">
           {title}
         </h1>
-        <p className="max-w-prose text-lead text-text-secondary">{description}</p>
+        <p className="max-w-measure text-lead text-text-secondary">{description}</p>
       </header>
 
       <dl className="grid gap-4 sm:grid-cols-2">
@@ -62,6 +62,6 @@ export async function PageStub({ route, title, description }: PageStubProps) {
           ))}
         </ul>
       </section>
-    </main>
+    </div>
   );
 }

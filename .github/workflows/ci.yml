@@ -46,3 +46,9 @@ jobs:
 
       - name: Build (static export)
         run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E shell smoke + axe
+        run: npm run test:e2e

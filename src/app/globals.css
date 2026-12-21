@@ -390,3 +390,39 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Artwork helpers (M3) — pure CSS, token-driven surfaces used by the shared
+   decorative artwork components (Signal / Atlas / Orbit / Contact banner).
+   --------------------------------------------------------------------------- */
+@layer components {
+  .art-signal-bg {
+    background: linear-gradient(160deg, var(--art-signal-start) 0%, var(--art-end) 100%);
+  }
+
+  .art-atlas-bg {
+    background: linear-gradient(150deg, var(--art-atlas-start) 0%, var(--art-end) 100%);
+  }
+
+  .art-orbit-bg {
+    background: linear-gradient(160deg, var(--art-orbit-start) 0%, var(--art-end) 100%);
+  }
+
+  .art-core {
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--highlight) 0%,
+      var(--primary) 45%,
+      var(--primary-hover) 100%
+    );
+  }
+
+  .art-banner-bg {
+    background: linear-gradient(
+      115deg,
+      var(--banner-start) 0%,
+      var(--primary) 78%,
+      var(--accent) 100%
+    );
+  }
+}
