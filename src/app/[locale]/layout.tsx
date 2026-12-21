@@ -30,14 +30,6 @@ export async function generateMetadata({
       default: t('name'),
       template: `%s — ${SITE_NAME}`,
     },
-    alternates: {
-      canonical: `/${locale}/`,
-      languages: {
-        en: '/en/',
-        id: '/id/',
-        'x-default': '/en/',
-      },
-    },
   };
 }
 

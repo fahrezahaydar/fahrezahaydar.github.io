@@ -2,20 +2,92 @@
   "Site": {
     "name": "Fahreza Haidar Avif"
   },
-  "Spike": {
-    "eyebrow": "Spike static export",
-    "title": "Fondasi siap",
-    "description": "Halaman placeholder ini memverifikasi static export, routing locale, dan token desain untuk build ini. Konten halaman sebenarnya hadir di milestone berikutnya.",
-    "localeLabel": "Locale",
-    "routeLabel": "Rute",
-    "themeLabel": "Tema",
-    "themeValue": "Dark / Light via token data-theme",
-    "tokensLabel": "Pratinjau token"
+  "Nav": {
+    "primaryLabel": "Navigasi utama",
+    "home": "Beranda",
+    "about": "Tentang",
+    "projects": "Proyek",
+    "experience": "Pengalaman",
+    "resume": "Resume",
+    "contact": "Kontak",
+    "contactCta": "Hubungi Saya",
+    "brandLabel": "Fahreza Haidar Avif — beranda",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "mobileMenuLabel": "Navigasi situs",
+    "switchToLight": "Ganti ke tema terang",
+    "switchToDark": "Ganti ke tema gelap",
+    "languageLabel": "Bahasa",
+    "languageEn": "EN",
+    "languageId": "ID",
+    "switchToEnglish": "Ganti ke bahasa Inggris",
+    "switchToIndonesian": "Ganti ke Bahasa Indonesia",
+    "skipToContent": "Lewati ke konten utama",
+    "emailMe": "Email saya"
+  },
+  "Footer": {
+    "landmarkLabel": "Footer",
+    "tagline": "Software Engineer di Indonesia — membangun aplikasi mobile dan web dengan penuh perhatian.",
+    "pagesHeading": "Halaman",
+    "elsewhereHeading": "Tempat lain",
+    "contactHeading": "Kontak",
+    "location": "Indonesia · Remote",
+    "status": "Terbuka untuk peluang",
+    "contactCta": "Hubungi Saya →",
+    "socialGithub": "GitHub ↗",
+    "socialLinkedin": "LinkedIn ↗",
+    "socialInstagram": "Instagram ↗",
+    "socialEmail": "Email ↗",
+    "copyright": "© {year} Fahreza Haidar Avif. Semua hak dilindungi.",
+    "credit": "Designed in FigCraft · Built with Next.js"
+  },
+  "ContactBanner": {
+    "label": "TERBUKA UNTUK PROYEK BARU",
+    "title": "Punya proyek dalam pikiran? Mari kita bangun dengan baik.",
+    "body": "Ceritakan peran, produk, atau masalah yang sedang Anda selesaikan, beserta perkiraan waktunya.",
+    "cta": "Mulai percakapan"
+  },
+  "Common": {
+    "openToOpportunities": "Terbuka untuk peluang",
+    "opensInNewTab": "(membuka di tab baru)",
+    "backToHome": "Kembali ke beranda"
+  },
+  "ProjectsFilter": {
+    "label": "Saring proyek berdasarkan status",
+    "all": "Semua",
+    "ongoing": "Sedang berjalan",
+    "completed": "Selesai",
+    "liveRegion": "Menampilkan {shown} dari {total} proyek"
+  },
+  "ContactForm": {
+    "title": "Kirim pesan",
+    "note": "Lebih suka email atau LinkedIn? Hubungi saya langsung.",
+    "nameLabel": "Nama",
+    "namePlaceholder": "Nama Anda",
+    "nameHint": "Supaya saya tahu harus memanggil Anda bagaimana.",
+    "emailLabel": "Alamat email",
+    "emailPlaceholder": "anda@example.com",
+    "emailHint": "Hanya dipakai untuk membalas pesan Anda.",
+    "messageLabel": "Pesan",
+    "messagePlaceholder": "Ceritakan tentang peran, proyek, atau pertanyaan Anda.",
+    "messageHint": "Beberapa kalimat sudah cukup.",
+    "submit": "Kirim pesan",
+    "errorSummaryTitle": "Mohon periksa hal berikut:",
+    "errorNameRequired": "Mohon isi nama Anda.",
+    "errorEmailRequired": "Mohon isi alamat email Anda.",
+    "errorEmailInvalid": "Mohon masukkan alamat email yang valid.",
+    "errorMessageRequired": "Mohon isi pesan Anda.",
+    "mailtoSubject": "Kontak portofolio dari {name}",
+    "mailtoBodyName": "Nama: {name}",
+    "mailtoBodyEmail": "Email: {email}",
+    "statusMailtoOpened": "Aplikasi email Anda akan terbuka dengan pesan siap kirim. Jika tidak terjadi apa-apa, email saya langsung di fahrezahaydar@gmail.com.",
+    "directEmailLink": "Buka ulang draf email"
   },
   "NotFound": {
     "eyebrow": "404",
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
-    "homeLink": "Buka beranda"
+    "homeEn": "English homepage",
+    "homeId": "Beranda Bahasa Indonesia"
   }
 }

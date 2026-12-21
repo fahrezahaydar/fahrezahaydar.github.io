@@ -43,6 +43,9 @@ jobs:
       - name: Format check
         run: npm run format:check
 
+      - name: Validate content
+        run: npm run validate:content
+
       - name: Build (static export)
         run: npm run build
 

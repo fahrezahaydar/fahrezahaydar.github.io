@@ -2,6 +2,7 @@
   "name": "ej-portofolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=22.22.2"
   },
@@ -12,7 +13,8 @@
     "lint": "eslint .",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "validate:content": "node scripts/validate-content.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -30,6 +32,7 @@
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
   }
 }

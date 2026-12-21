@@ -2,20 +2,92 @@
   "Site": {
     "name": "Fahreza Haidar Avif"
   },
-  "Spike": {
-    "eyebrow": "Static export spike",
-    "title": "Foundation ready",
-    "description": "This placeholder page verifies static export, locale routing and design tokens for this build. Real page content arrives in later milestones.",
-    "localeLabel": "Locale",
-    "routeLabel": "Route",
-    "themeLabel": "Theme",
-    "themeValue": "Dark / Light via data-theme tokens",
-    "tokensLabel": "Token preview"
+  "Nav": {
+    "primaryLabel": "Primary navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "resume": "Resume",
+    "contact": "Contact",
+    "contactCta": "Contact Me",
+    "brandLabel": "Fahreza Haidar Avif — home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileMenuLabel": "Site navigation",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "languageLabel": "Language",
+    "languageEn": "EN",
+    "languageId": "ID",
+    "switchToEnglish": "Switch to English",
+    "switchToIndonesian": "Switch to Bahasa Indonesia",
+    "skipToContent": "Skip to content",
+    "emailMe": "Email me"
+  },
+  "Footer": {
+    "landmarkLabel": "Footer",
+    "tagline": "Software Engineer in Indonesia — building mobile and web applications with care.",
+    "pagesHeading": "Pages",
+    "elsewhereHeading": "Elsewhere",
+    "contactHeading": "Contact",
+    "location": "Indonesia · Remote",
+    "status": "Open to opportunities",
+    "contactCta": "Contact Me →",
+    "socialGithub": "GitHub ↗",
+    "socialLinkedin": "LinkedIn ↗",
+    "socialInstagram": "Instagram ↗",
+    "socialEmail": "Email ↗",
+    "copyright": "© {year} Fahreza Haidar Avif. All rights reserved.",
+    "credit": "Designed in FigCraft · Built with Next.js"
+  },
+  "ContactBanner": {
+    "label": "OPEN TO NEW PROJECTS",
+    "title": "Have a project in mind? Let's build it well.",
+    "body": "Share the role, product, or problem you're solving, plus the timeline you have in mind.",
+    "cta": "Start a conversation"
+  },
+  "Common": {
+    "openToOpportunities": "Open to opportunities",
+    "opensInNewTab": "(opens in a new tab)",
+    "backToHome": "Go to the homepage"
+  },
+  "ProjectsFilter": {
+    "label": "Filter projects by status",
+    "all": "All",
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "liveRegion": "Showing {shown} of {total} projects"
+  },
+  "ContactForm": {
+    "title": "Send a message",
+    "note": "Prefer email or LinkedIn? Reach me directly.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "nameHint": "So I know how to address you.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "emailHint": "Used only to reply to your message.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about the role, project, or question.",
+    "messageHint": "A few sentences is plenty.",
+    "submit": "Send message",
+    "errorSummaryTitle": "Please check the following:",
+    "errorNameRequired": "Please enter your name.",
+    "errorEmailRequired": "Please enter your email address.",
+    "errorEmailInvalid": "Please enter a valid email address.",
+    "errorMessageRequired": "Please enter a message.",
+    "mailtoSubject": "Portfolio contact from {name}",
+    "mailtoBodyName": "Name: {name}",
+    "mailtoBodyEmail": "Email: {email}",
+    "statusMailtoOpened": "Your email app should open with the message ready to send. If nothing happens, email me directly at fahrezahaydar@gmail.com.",
+    "directEmailLink": "Open the email draft again"
   },
   "NotFound": {
     "eyebrow": "404",
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
-    "homeLink": "Go to the homepage"
+    "homeEn": "English homepage",
+    "homeId": "Beranda Bahasa Indonesia"
   }
 }

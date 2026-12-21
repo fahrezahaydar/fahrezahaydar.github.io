@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale } from 'next-intl/server';
 
 const SWATCHES = [
   { label: 'background', className: 'bg-background' },
@@ -13,43 +13,40 @@ const SWATCHES = [
 
 type PageStubProps = {
   route: string;
-  title?: string;
+  title: string;
+  description: string;
 };
 
 /**
- * Temporary M1 spike placeholder. Proves locale routing, static prerender and
- * design tokens; replaced by real page sections in M4–M5.
+ * Temporary M2 placeholder. Confirms content layer + metadata wiring per
+ * locale; replaced by the real page sections in M4–M5.
  */
-export async function PageStub({ route, title }: PageStubProps) {
-  const [t, locale] = await Promise.all([getTranslations('Spike'), getLocale()]);
+export async function PageStub({ route, title, description }: PageStubProps) {
+  const locale = await getLocale();
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-narrow flex-col gap-10 px-5 py-12 md:px-10">
       <header className="flex flex-col gap-3 border-b border-border pb-8">
-        <p className="text-label-caps text-accent-text uppercase">{t('eyebrow')}</p>
+        <p className="text-label-caps text-accent-text uppercase">M2 content layer</p>
         <h1 className="font-display text-mobile-display text-text-primary md:text-display-lg">
-          {title ?? t('title')}
+          {title}
         </h1>
-        <p className="max-w-measure text-lead text-text-secondary">{t('description')}</p>
+        <p className="max-w-prose text-lead text-text-secondary">{description}</p>
       </header>
 
-      <dl className="grid gap-4 sm:grid-cols-3">
+      <dl className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-border bg-surface p-5">
-          <dt className="text-label-caps text-text-muted uppercase">{t('localeLabel')}</dt>
+          <dt className="text-label-caps text-text-muted uppercase">Locale</dt>
           <dd className="mt-1 font-display text-heading-h4 text-text-primary">{locale}</dd>
         </div>
         <div className="rounded-lg border border-border bg-surface p-5">
-          <dt className="text-label-caps text-text-muted uppercase">{t('routeLabel')}</dt>
+          <dt className="text-label-caps text-text-muted uppercase">Route</dt>
           <dd className="mt-1 font-display text-heading-h4 text-text-primary">{route}</dd>
-        </div>
-        <div className="rounded-lg border border-border bg-surface p-5">
-          <dt className="text-label-caps text-text-muted uppercase">{t('themeLabel')}</dt>
-          <dd className="mt-1 text-body-sm text-text-primary">{t('themeValue')}</dd>
         </div>
       </dl>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-display text-heading-h4 text-text-primary">{t('tokensLabel')}</h2>
+        <h2 className="font-display text-heading-h4 text-text-primary">Tokens</h2>
         <ul className="flex flex-wrap gap-3">
           {SWATCHES.map((swatch) => (
             <li

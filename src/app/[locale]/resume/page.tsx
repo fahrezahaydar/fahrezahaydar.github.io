@@ -1,8 +1,26 @@
+import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 import { PageStub } from '@/components/PageStub';
+import { getContent } from '@/content';
+import { routing } from '@/i18n/routing';
+import { buildPageMetadata } from '@/lib/seo';
 
-export default async function ResumePage({ params }: { params: Promise<{ locale: string }> }) {
+type PageProps = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  return buildPageMetadata({ locale, path: '/resume', meta: getContent(locale).meta.resume });
+}
+
+export default async function ResumePage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  return <PageStub route="/resume" />;
+  const { meta } = getContent(locale);
+  return (
+    <PageStub route="/resume" title={meta.resume.title} description={meta.resume.description} />
+  );
 }
