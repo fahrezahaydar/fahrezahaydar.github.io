@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+
+.agents
+docs/reference
+PLANNING.md
+README.md
+skills-lock.json
+package-lock.json
+next-env.d.ts

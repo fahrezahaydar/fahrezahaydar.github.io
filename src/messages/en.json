@@ -1,0 +1,21 @@
+{
+  "Site": {
+    "name": "Fahreza Haidar Avif"
+  },
+  "Spike": {
+    "eyebrow": "Static export spike",
+    "title": "Foundation ready",
+    "description": "This placeholder page verifies static export, locale routing and design tokens for this build. Real page content arrives in later milestones.",
+    "localeLabel": "Locale",
+    "routeLabel": "Route",
+    "themeLabel": "Theme",
+    "themeValue": "Dark / Light via data-theme tokens",
+    "tokensLabel": "Token preview"
+  },
+  "NotFound": {
+    "eyebrow": "404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "homeLink": "Go to the homepage"
+  }
+}

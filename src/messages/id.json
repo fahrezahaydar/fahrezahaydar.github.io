@@ -1,0 +1,21 @@
+{
+  "Site": {
+    "name": "Fahreza Haidar Avif"
+  },
+  "Spike": {
+    "eyebrow": "Spike static export",
+    "title": "Fondasi siap",
+    "description": "Halaman placeholder ini memverifikasi static export, routing locale, dan token desain untuk build ini. Konten halaman sebenarnya hadir di milestone berikutnya.",
+    "localeLabel": "Locale",
+    "routeLabel": "Rute",
+    "themeLabel": "Tema",
+    "themeValue": "Dark / Light via token data-theme",
+    "tokensLabel": "Pratinjau token"
+  },
+  "NotFound": {
+    "eyebrow": "404",
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+    "homeLink": "Buka beranda"
+  }
+}

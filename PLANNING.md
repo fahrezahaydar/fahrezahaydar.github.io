@@ -1,0 +1,515 @@
+# Rencana Teknis — Website Portfolio Fahreza Haidar Avif
+
+> **Status:** Planning revisi — hasil **Grill Me + Grill with Docs**; **disetujui pemilik proyek 21 Desember 2026 (P1)**. **M1 sedang berjalan (21 Des 2026):** scaffold, tooling, token, font, boot script, dan spike static export lolos build lokal; deploy GitHub Pages menunggu repo `fahrezahaydar.github.io` dibuat. Soft target launch: **4 Januari 2027** (14 hari sejak persetujuan).
+> **Sumber acuan:** `README.md`, `portfolio.final-content.json`, file FigCraft `personal-portfolio-midnight-blue.figcraft`, 40 ekspor PNG final, `github-project-assets/`.
+> **Versi terverifikasi (npm registry, 21 Des 2026):** Next.js 16.5.3 · React 19.3.1 · TypeScript **6.0.3** (pin; TS 7.1.2 di luar peer range `eslint-config-next@16.5.3`) · next-intl 4.17.4 · Tailwind CSS 4.3.5 · Node 24 LTS di CI (lokal 22.23.5 memenuhi semua engines) · Vitest 5.1.2 · Playwright 1.66.1 · axe 4.14.1 · Zod 4.6.7 · sharp 0.35.6 · `@lhci/cli` 0.18.0.
+> **Label:** *Terverifikasi* = dicek ke dokumentasi resmi/registry/repo (21 Des 2026). *Rekomendasi* = pilihan yang disetujui, bukan klaim fakta. *Keputusan* = dikonfirmasi pemilik proyek.
+
+---
+
+## 0. Status Keputusan
+
+### Keputusan terkonfirmasi (21 Des 2026)
+
+| Kode | Item | Keputusan |
+|---|---|---|
+| D1 | Stack & arsitektur | **Disetujui** sebagai baseline teknis dan dokumen planning (P1, 21 Des 2026) — §2, §15. |
+| D2 | Hosting, domain, repo | **GitHub Pages user site**: repo publik `fahrezahaydar.github.io` → `https://fahrezahaydar.github.io/` (tanpa subpath), `SITE_URL=https://fahrezahaydar.github.io`, `BASE_PATH` kosong, **tanpa custom domain sekarang**. Migrasi ke server sendiri direncanakan **setelah launch**; portabilitas dijaga lewat env `SITE_URL`/`BASE_PATH`. |
+| D5 | Perilaku theme | Default ikuti `prefers-color-scheme`; toggle manual menyimpan pilihan eksplisit di `localStorage` (`fha-theme`); **tanpa opsi "system" di UI**; sinkron antar-tab via event `storage`; boot script inline mencegah flash. |
+| D9 | Koreksi konten | Disetujui — §7.2 (I-1, I-2, I-3, I-6, copyright build-time, About copy dari frame) dan §7.3 (koreksi klaim I-5). |
+| D10 | Aset | Pakai ulang 5 screenshot (1440×1100) + pipeline AVIF/WebP; kredit template Nutritionist dipertahankan **dan dijadikan tautan**; **konfirmasi lisensi template = launch gate milik pemilik proyek** (fallback: artwork CSS); 8 OG image; favicon/ikon/manifest dari mark `//`; font self-host OFL. |
+| D11 | Resume & print | Halaman Resume = ringkasan/overview; tanpa download CV; **tanpa print stylesheet saat launch** (opsional pasca-launch). |
+| D12 | Elemen non-desain | Disetujui dibuat dari token/komponen FigCraft: drawer mobile terbuka, UI filter, state form, 404, layout tablet. |
+| D14 | Scope lock | Dikunci sesuai daftar §9 (in-scope launch vs skip/post-launch). |
+| G1 | Target & definisi launch | **Soft target: 2 minggu (14 hari) sejak persetujuan 21 Des 2026 → indikatif 4 Jan 2027.** Launch = 8 halaman konten EN+ID live di URL produksi, contact berfungsi, SEO basics, a11y smoke, guardrail konten. Visual-regression CI, Lighthouse CI gates, hardening header/CSP → pasca-launch. |
+| G2 | Gate konten ID | **Hard gate.** EN freeze di M0; draf ID + glosarium dikirim ~hari ke-4; pemilik proyek review ~48 jam; tidak ada publikasi `/id` tanpa persetujuan; bila review lewat hari ke-10 → diskusi eksplisit (geser launch vs opsi lain), **tanpa fallback EN-only senyap**. |
+| G3 | Source of truth konten | Copy yang **ter-render di 40 PNG final** adalah sumber EN untuk semua string yang terlihat; JSON hanya untuk fakta/data terstruktur yang tidak di-render + link; README superseded bila berbeda; ID diterjemahkan dari copy frame EN. Ketidakcocokan dicatat di `docs/content-decisions.md` dengan frame id. |
+| G4 | Perilaku interaksi | Preferensi bahasa disimpan hanya saat klik switcher; filter project **tanpa sinkronisasi query URL**; kontrak form `mailto:` sesuai §8; copyright dihitung saat build; link eksternal `target="_blank"` + `rel="noopener noreferrer"`; motion menghormati `prefers-reduced-motion`. |
+| G5 | Quality bar launch | Launch gates & post-launch deferred sesuai §10; Lighthouse manual: Performance ≥ 90, A11y/SEO/Best Practices ≥ 95; axe 0 serious/critical; browser floor §2. |
+| G6 | Baseline teknis terverifikasi | Versi & pin §2/§15; TypeScript 6.0.3; ESLint CLI + flat config; Node 24 LTS di CI (`engines >=22.22.2`); browser floor Chrome/Edge 111+, Firefox 128+, Safari/iOS 16.4+; pola static i18n diputuskan di spike M1: **`setRequestLocale`** (karena `next/root-params` tidak tersedia saat root layout pass-through untuk `/`; lihat §4); `cacheComponents: false`; `dynamicParams = false`; GitHub Pages tanpa custom response header (hanya meta referrer saat launch). |
+| G7 | Kebijakan klaim | Tidak ada metrik/klaim tanpa bukti yang dicetak; klaim yang tidak tercakup koreksi §7.3 dihapus, bukan dilunakkan; snapshot date di-refresh saat M2 content freeze. |
+| P1 | Persetujuan dokumen planning | **Disetujui pemilik proyek 21 Des 2026** — M1 boleh dimulai; soft target launch 4 Jan 2027. |
+
+### Belum dikonfirmasi / tindakan terbuka
+
+| Kode | Item | Pemilik | Catatan |
+|---|---|---|---|
+| P2 | Konfirmasi lisensi/ketentuan template Figma Nutritionist & hak tampil screenshot (launch gate) | Pemilik proyek | Halaman Figma memblokir fetch otomatis (403); jika tidak bisa dikonfirmasi → pakai artwork CSS, bukan screenshot. |
+| P3 | Review & persetujuan seluruh copy ID (launch gate) | Pemilik proyek | Draf ~hari 4; SLA 48 jam; keputusan hari 10 bila terlambat. |
+| P4 | Re-verifikasi klaim + refresh tanggal snapshot saat M2 content freeze | Agent + review pemilik | Snapshot saat ini 21 Des 2026. |
+| P5 | Waktu & detail migrasi ke server sendiri (pasca-launch) | Pemilik proyek | Ditunda; arsitektur tetap portabel. |
+| P6 | URL repo Weatherly | Pemilik proyek | Tetap skip sampai diputuskan; tidak ada link repo di launch. |
+| P7 | Perbaikan typo kredit "Fahreza Haydar" di README 3 repo eksternal | Opsional, di luar proyek | Kredit di halaman mengikuti isi README apa adanya. |
+
+---
+
+## 1. Ringkasan Proyek & Temuan Audit Referensi
+
+Portfolio personal **Fahreza Haidar Avif** — Software Engineer (Junior), Indonesia. 8 halaman konten (10 path per locale karena 3 case study), dwibahasa ID/EN, Dark/Light theme, arah visual *Minimalist & Clean, Corporate & Refined*, Midnight Blue + Electric Blue, tanpa foto pribadi (monogram `FH`/`FHA`, wordmark `//`).
+
+Temuan dari audit referensi:
+
+1. **Konten `portfolio.final-content.json` belum lengkap.** JSON memuat identitas, hero, about (EN/ID), skills, experience, education, ringkasan 3 project, contact, social, career. Namun **copy 3 case study, navbar/footer, label section, kategori toolkit, "Currently learning", isi halaman Resume, Contact, dan Testimonials hanya ada di frame FigCraft** — sekitar **433 string unik (1.980 text node)** di 40 frame final. Copy tersebut harus diekstrak, divalidasi terhadap PNG final (lihat I-10), lalu diverifikasi.
+2. **Design system lengkap di FigCraft:** 47 variabel warna (`Theme`: mode Dark & Light), 24 variabel `Scale` (spacing 4–120, radius 8–24/999, container 1200, margin desktop 120, mobile 20, gutter 24, prose 680, narrow 1040), 20 text style, 44 style termasuk paint & effect. File `.figcraft` adalah ZIP berisi `document.json` + 19 gambar.
+3. **Aset raster yang dipakai di frame final hanya 5 screenshot**, semuanya dari `github-project-assets/`: `nextnutri-home`, `nextnutri-pricing`, `svelte-home`, `svelte-team`, `jaspr-home` — terverifikasi ada, masing-masing **1440×1100**, dan ketiga demo live Nutritionist mengembalikan HTTP 200 (21 Des 2026). Hero, kartu Health Pal/Weatherly, diagram arsitektur, banner kontak seluruhnya artwork vektor/CSS (Signal, Atlas, Orbit). Tidak perlu foto.
+4. **Precedent stack di repo lain** (`next_photograher_portofolio`): Next.js 16.5.0, React 19.3.1, TypeScript ^5, Tailwind v4.3.5, static export, `trailingSlash: true`, `images.unoptimized`, env `BASE_PATH`/`SITE_URL`, Node 22 di CI, deploy GitHub Pages **project site**. Rencana ini mengikuti pola yang sama dengan koreksi terverifikasi: user site tanpa `BASE_PATH`, TypeScript 6.0.3, Node 24 LTS di CI, next-intl, pin versi eksplisit (§2).
+5. **Isu yang ditemukan & penyelesaiannya:**
+
+| ID | Temuan | Keputusan / Penyelesaian |
+|---|---|---|
+| I-1 | Label Nutritionist di FigCraft: `CASE STUDY 03 / 05 · GITHUB-VERIFIED` | Diganti `CASE STUDY 03 / 03 · PERSONAL PROJECT` (konsisten dengan `01 / 03` dan `02 / 03`). |
+| I-2 | Halaman Weatherly menulis `Source — public repository on GitHub`, padahal link repo di-skip | Ditulis ulang: `Source — repository not published yet.` |
+| I-3 | Resume menampilkan `EXPERIENCE 2022 — Present · 3 roles`, sedangkan Imperial Healthtech Sep 2025 – Present | Diganti `Sep 2025 — Present` + subjudul `3 roles since 2022` (faktual, tidak mengesankan 4 tahun pengalaman SWE). |
+| I-4 | Data ID belum lengkap: `about.titleId` berbahasa Inggris, story ID 2 paragraf (EN 3 di JSON / frame lebih panjang), case study belum ada ID | Seluruh ID di-draft dari copy frame EN (About: 3 paragraf prosa + pull quote) + glosarium; review & approval pemilik = hard gate G2. |
+| I-5 | Case study memuat klaim teknis/metrik spesifik | Diverifikasi ke 4 repo publik (21 Des 2026); koreksi lengkap di §7.3; klaim tanpa bukti dihapus. |
+| I-6 | Objek `career` di JSON tidak punya tempat di frame final | Tetap disimpan di data, **tidak dirender** saat launch. |
+| I-7 | State yang tidak didesain: UI filter project, menu mobile terbuka, validasi/sukses/error contact form, 404, layout tablet | Dibuat dari token & komponen yang ada (D12, §6). |
+| I-8 | Halaman *Components* FigCraft stale (Footer masih ada "Blog" dan "X/Twitter") | Acuan hanya 40 frame final + variabel/style; bukan komponen lama. |
+| I-9 | Hak tampil 5 screenshot Nutritionist (template Figma komunitas) dan teks kredit/lisensi | Kredit template dipertahankan + dijadikan tautan; konfirmasi lisensi = launch gate pemilik proyek (P2); fallback artwork CSS. |
+| I-10 | Data teks mentah FigCraft memuat prop komponen stale yang **tidak terlihat di PNG final** (mis. `X / Twitter ↗`, `hello@example.com`, kartu Blog lama di frame Resume/About/Contact) | Ekstraksi copy wajib divalidasi terhadap 40 PNG final; aturan source of truth G3; **jangan** memakai text dump mentah sebagai konten. |
+
+---
+
+## 2. Stack & Arsitektur
+
+| Area | Rekomendasi / Keputusan | Status verifikasi & alasan |
+|---|---|---|
+| Framework | **Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript 6.0.3 strict** | Terverifikasi (registry): `next@16.5.3` engines `node >=20.9.0`, peer React `^19`. TS **6.0.3** = 6.x terbaru; TS 7.1.2 (latest) di luar peer `eslint-config-next@16.5.3` (`>=4.8.4 <6.1.0`). `params`/`searchParams` async (wajib `await`). |
+| Mode render | **Static export** (`output: 'export'`, `trailingSlash: true`, `images.unoptimized: true` sebagai pengaman) | Terverifikasi: fitur yang tidak didukung static export — Headers, Redirects, Rewrites, Proxy/middleware, ISR, Server Actions, default image loader, Route Handlers yang memakai Request. Route Handlers hanya `GET` + `export const dynamic = 'force-static'`; **`sitemap.ts`/`robots.ts`/`manifest.ts` selalu di-export statis**. |
+| Styling | **Tailwind CSS 4.3.5** (`@tailwindcss/postcss`) + semantic CSS variables via `@theme inline`; tanpa `tailwind.config.js` | Terverifikasi: `@theme inline { --color-x: var(--x); }` + override `[data-theme="dark"]`; `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` untuk varian `dark:`; PostCSS hanya `@tailwindcss/postcss` (tanpa autoprefixer/postcss-import). |
+| i18n | **next-intl 4.17.4** (static export) + modul konten bertipe per locale | Terverifikasi: peer `next ^16`, `react ^19`. Batasan static export: middleware/proxy tidak jalan, prefix locale wajib, negosiasi locale server tidak ada, `pathnames` terlokalisasi tidak didukung, static rendering wajib. Detail §4. |
+| Font | **Self-host woff2** via `next/font/local` (Space Grotesk 700, Inter 400/500) + `OFL.txt` | Terverifikasi: opsi `src`, `weight`, `style`, `display` (default `swap`), `preload`, `fallback`, `adjustFontFallback`, `variable`, `declarations`. Tanpa request ke Google saat runtime. |
+| Gambar | Script `sharp` 0.35.6 → AVIF/WebP responsif; komponen `<Picture>` sendiri (elemen `<picture>` + `<img>`) | Rekomendasi; tanpa image optimizer server; dimensi eksplisit; hemat payload. |
+| Ikon & artwork | Inline SVG + komponen artwork CSS (Signal, Atlas, Orbit) | Rekomendasi; tanpa library ikon/animasi; ringan, ikut tema. |
+| Validasi konten | Tipe TS + **Zod 4.6.7 (devDependency, build/test-only)** | Rekomendasi; script/validator tidak diimpor ke bundle client; gagal build jika struktur EN/ID tidak identik. |
+| Testing | **Vitest 5.1.2** + `@testing-library/react` 16.3.3 + jsdom 31.3.0; **Playwright 1.66.1** + `@axe-core/playwright` 4.14.1; Lighthouse manual saat launch; `@lhci/cli` 0.18.0 pasca-launch | Terverifikasi (registry): Vitest 5 engines `^22.12 \|\| ^24 \|\| >=26`; axe engines `>=22.12`; jsdom 31 engines `^22.22.2 \|\| ^24.15 \|\| >=26`. |
+| Tooling | **Node 24 LTS di CI** (`engines: >=22.22.2`; lokal 22.23.5 OK), npm, **ESLint 10.17.0** + `eslint-config-next` 16.5.3 flat config lewat **ESLint CLI** (`eslint .`; `next lint` sudah dihapus di Next 16), **Prettier 3.10.3** + `prettier-plugin-tailwindcss` 0.8.1 (`tailwindStylesheet: "./src/app/globals.css"`), TypeScript 6.0.3 | Terverifikasi (registry + docs Next 16): flat config `eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`; ESLint 10 engines `^20.19 \|\| ^22.13 \|\| >=24`. |
+| Hosting | **GitHub Pages user site** — repo publik `fahrezahaydar.github.io`, URL `https://fahrezahaydar.github.io/`; `SITE_URL=https://fahrezahaydar.github.io`, `BASE_PATH=` kosong | Keputusan (D2). Migrasi ke server sendiri pasca-launch (P5). Alternatif tidak dipilih: Vercel, Cloudflare Pages. |
+| Target browser | **Chrome/Edge 111+, Firefox 128+, Safari/iOS 16.4+**; functional check 2 versi terakhir | Terverifikasi: Next 16 = Chrome/Edge 111+, Firefox 111+, Safari 16.4+; Tailwind v4 = Chrome 111, Safari 16.4, Firefox 128 → ambil floor paling ketat. |
+| Tidak dipakai | CMS, database, auth, UI kit, library animasi, analytics default, `next/image` optimizer, Cache Components | Tidak ada kebutuhan; menjaga bundle tetap kecil. |
+
+**Prinsip arsitektur**
+
+- Server Components secara default; client component hanya untuk: theme toggle, drawer mobile, filter project, contact form (plus provider next-intl untuk label di komponen client).
+- Komponen tidak menyimpan copy (semua dari `src/content` & `src/messages`) dan tidak menulis hex langsung (semua dari token).
+- Seluruh route `[locale]` di-prerender dengan `generateStaticParams`; `dynamicParams = false`; `cacheComponents: false` (Catatan terverifikasi: `dynamicParams = false` tidak tersedia bila Cache Components aktif).
+- Root `/` adalah halaman redirect statis di `app/page.tsx`; **wajib ada root `app/layout.tsx`** (passthrough) — terverifikasi dari dokumentasi next-intl static export.
+- Tidak ada middleware/proxy (tidak berjalan di static export); tidak ada `headers()`/`redirects()`/`rewrites()` di `next.config`.
+- Konten yang di-skip tidak dirender sama sekali (bukan sekadar disembunyikan CSS).
+- Tidak ada custom HTTP response header di GitHub Pages (terverifikasi via diskusi komunitas GitHub #54257/#199121); satu-satunya header-adjacent yang dipakai saat launch: `<meta name="referrer">`. CSP/HSTS menunggu server sendiri.
+
+---
+
+## 3. Struktur Folder (Usulan)
+
+```
+ej_portofolio/
+├─ PLANNING.md              # dokumen ini
+├─ README.md                # brief awal (sudah ada)
+├─ AGENTS.md, opencode.json, skills-lock.json, .agents/skills/  # sudah ada (setup skill)
+├─ docs/
+│  ├─ agents/               # konfigurasi skill: issue-tracker.md (lokal markdown), triage-labels.md, domain.md
+│  ├─ reference/            # salinan portfolio.final-content.json, mapping frame, catatan copy ID/EN
+│  ├─ reference/exports/    # 40 PNG final (dev-only, tidak ikut build)
+│  ├─ content-decisions.md  # log keputusan konten, koreksi klaim, glosarium ID
+│  └─ qa/                   # checklist QA, laporan Lighthouse manual
+├─ .scratch/<feature>/      # issue tracker lokal markdown (spec.md, issues/NN-slug.md) — lihat docs/agents/issue-tracker.md
+├─ public/
+│  ├─ favicon.ico, favicon.svg, apple-touch-icon.png, icons/ (192, 512, maskable)
+│  ├─ .nojekyll
+│  └─ images/
+│     ├─ projects/nutritionist/*-{480,800,1200}.{avif,webp}
+│     └─ og/*.png
+├─ scripts/
+│  ├─ prepare-images.mjs       # sharp: screenshot → AVIF/WebP, ikon, OG image
+│  ├─ extract-design-copy.mjs  # one-off: FigCraft → draf konten (dev-only; output divalidasi ke PNG)
+│  └─ validate-content.mjs     # paritas EN/ID, link terlarang, link wajib
+├─ src/
+│  ├─ app/
+│  │  ├─ layout.tsx            # root passthrough (wajib untuk root redirect page)
+│  │  ├─ page.tsx              # redirect statis "/" (preferensi / bahasa browser) — noindex
+│  │  ├─ not-found.tsx         # → out/404.html
+│  │  ├─ globals.css           # token tema + @theme inline + base styles
+│  │  ├─ robots.ts, sitemap.ts, manifest.ts   # metadata routes; selalu di-export statis
+│  │  └─ [locale]/
+│  │     ├─ layout.tsx         # <html lang>, font, provider, theme boot script, header/footer
+│  │     ├─ page.tsx           # Home
+│  │     ├─ about/page.tsx
+│  │     ├─ projects/page.tsx
+│  │     ├─ projects/[slug]/page.tsx
+│  │     ├─ experience/page.tsx
+│  │     ├─ resume/page.tsx
+│  │     ├─ contact/page.tsx
+│  │     └─ testimonials/page.tsx
+│  ├─ components/
+│  │  ├─ layout/    # SiteHeader, DesktopNav, MobileNav, ThemeToggle, LanguageSwitcher, SiteFooter, SkipLink, BrandMark
+│  │  ├─ ui/        # Button (Primary/Secondary/Ghost/Inverse), Badge, SectionHeading, Tag, ArrowLink, SocialLink
+│  │  ├─ artwork/   # SignalArtwork, AtlasArtwork, OrbitArtwork, ContactRings, Monogram
+│  │  ├─ projects/  # ProjectCard (Feature/Atlas/Orbit), ProjectFilters, CaseStudySection, ArchitectureMap, RelatedProjects
+│  │  ├─ sections/  # per-halaman (home, about, experience, resume, contact, testimonials)
+│  │  └─ contact/   # ContactForm (client), FormField
+│  ├─ content/
+│  │  ├─ schema.ts  # tipe + validator (Zod, build/test-only)
+│  │  ├─ site.ts    # identitas, email, URL, social (tidak tergantung locale)
+│  │  ├─ en/        # home, about, projects, caseStudies/*, experience, resume, contact, testimonials, meta
+│  │  └─ id/        # struktur identik
+│  ├─ messages/     # en.json, id.json (UI chrome: nav, tombol, label status, validasi, aria-label)
+│  ├─ i18n/         # routing.ts, navigation.ts, request.ts
+│  ├─ lib/          # asset helper, seo/metadata, jsonld, theme, contact validation, cn
+│  ├─ fonts/        # woff2 + OFL.txt
+│  └─ tests/        # unit test (Vitest)
+├─ e2e/             # Playwright spec
+├─ .github/workflows/  # ci.yml + deploy.yml (GitHub Pages)
+├─ .nvmrc           # 24 (CI); lokal 22.23.5 tetap memenuhi engines
+└─ next.config.ts, tsconfig.json, eslint.config.mjs, postcss.config.mjs, prettier.config.mjs,
+   playwright.config.ts, vitest.config.ts, lighthouserc.json (pasca-launch), .env.example, package.json
+```
+
+---
+
+## 4. Strategi i18n (Indonesia / English)
+
+- **Locale:** `en` (default, `x-default`) dan `id`. **Prefix selalu:** `/en/...` dan `/id/...`.
+- **Root `/`:** halaman redirect statis (`app/page.tsx` + root `app/layout.tsx`) → preferensi tersimpan (`localStorage` key `fha-lang`) → jika tidak ada, bahasa browser (`navigator.languages`: `id*` → `/id`, lainnya `/en`) → fallback `<noscript>` meta refresh ke `/en`; halaman root di-`noindex`.
+- **Preferensi bahasa hanya disimpan saat pengguna klik switcher**; kunjungan langsung ke `/en` atau `/id` tidak menimpa preferensi tersimpan.
+- **next-intl 4.17.4 (Terverifikasi — static export):**
+  1. Prefix locale wajib; tidak ada negosiasi locale di server (ditangani redirect `/`).
+  2. `pathnames` terlokalisasi tidak dipakai → **slug sama untuk kedua bahasa** (`/id/projects/health-pal`).
+  3. Static rendering wajib: `generateStaticParams` (di layout `[locale]` atau tiap page) + `dynamicParams = false`; `cacheComponents: false`.
+  4. Tidak ada middleware/proxy. **Keputusan spike M1 (21 Des 2026): pola yang dipakai adalah `setRequestLocale(locale)`** di `[locale]/layout.tsx` dan setiap page (masih didukung next-intl 4.17.4). Alasan: `next/root-params` hanya menghasilkan getter `locale` bila segmen dinamis `[locale]` adalah root layout; static export kita membutuhkan root `app/layout.tsx` pass-through (`return children`) demi halaman redirect statis `/`, sehingga export `locale` tidak dihasilkan compiler (build gagal: "Export locale doesn't exist"). Root layout pass-through + `[locale]/layout.tsx` yang merender `<html lang>` terbukti bekerja. Validasi locale dengan `hasLocale` + `notFound()`.
+  5. API saat ini: `defineRouting`, `createNavigation` (`Link`, `redirect`, `usePathname`, `useRouter`, `getPathname`), `getRequestConfig`, `getTranslations({locale, namespace})`, `NextIntlClientProvider` dengan `locale`/`now`/`timeZone` eksplisit agar tetap static.
+  6. `generateMetadata` menerima `params` async; teruskan `locale` ke `getTranslations`.
+- **Pemisahan konten:**
+  - `src/content/{en,id}/` → konten halaman & case study (terstruktur, satu schema bersama).
+  - `src/messages/{en,id}.json` → UI chrome bersama.
+  - `src/content/site.ts` → fakta netral locale (nama, email, URL).
+  - Tipe `Record<Locale, …>` + `validate-content.mjs` memastikan tidak ada field yang hilang; build gagal bila ID belum lengkap.
+- **Language switcher:** dua tautan (`EN | ID`, bukan toggle JS), mempertahankan path saat ini, menandai locale aktif (`aria-current`), menyimpan preferensi saat diklik; `<html lang>` mengikuti locale.
+- **Penerjemahan ID (hard gate G2):** EN dibekukan di M0 (setelah koreksi §7.2–§7.3); agent me-draft seluruh copy ID + glosarium dari **copy frame EN** (G3). Draf disimpan langsung di `src/content/id/` + `src/messages/id.json`; glosarium & pilihan istilah di `docs/content-decisions.md`. Pemilik proyek review ~48 jam dan dapat mengedit file langsung atau memberi komentar satu pass. **Tidak ada publikasi `/id` tanpa persetujuan.** Bila review belum selesai lewat hari ke-10 → diskusi eksplisit (geser launch vs opsi lain), tanpa fallback EN-only senyap.
+- **Baseline gaya ID:** self-reference "saya"; label UI netral/imperatif; "Anda" hanya bila terpaksa; istilah teknis/nama stack tetap Inggris; nama bulan mengikuti locale. Contoh glosarium: *Selected work → Karya pilihan; View project → Lihat proyek; Ongoing → Sedang berjalan; Completed → Selesai; Open to opportunities → Terbuka untuk peluang; Read-only snapshot → Snapshot baca-saja*.
+- **SEO i18n:** canonical per locale, `hreflang` `en`/`id`/`x-default` → EN, `og:locale` + `og:locale:alternate`, JSON-LD `inLanguage`, entri sitemap ganda.
+
+---
+
+## 5. Dark / Light Theme & Design System
+
+- **Mekanisme:** atribut `data-theme="dark" | "light"` pada `<html>`; semua warna semantik FigCraft (47 variabel `Theme`) jadi CSS custom properties di `globals.css`, dipetakan ke utilitas Tailwind via `@theme inline` (mis. `--color-background: var(--background);` → `bg-background`, `bg-surface`, `text-primary`, `text-secondary`, `border-border`, `text-accent-text`, `bg-accent-soft`). `color-scheme: dark|light` ikut di-set. Komponen tidak pernah memakai warna mentah.
+- **Terverifikasi (Tailwind v4):** `@import "tailwindcss";`; `@theme inline` untuk warna yang mereferensikan CSS variable runtime; override `[data-theme="dark"] { ... }`; `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` hanya bila butuh varian `dark:`; tanpa `tailwind.config.js`; Prettier plugin butuh `tailwindStylesheet: "./src/app/globals.css"`.
+- **Default (D5):** mengikuti `prefers-color-scheme`; toggle manual (pill matahari/bulan sesuai frame) menyimpan pilihan eksplisit di `localStorage` (`fha-theme`) dan sejak itu menimpa OS. Tanpa pilihan tersimpan, perubahan tema OS diikuti langsung. Sinkron antar-tab via event `storage`. Tidak ada opsi ketiga "system" di UI.
+- **Tanpa flash (FOUC):** inline boot script kecil di `<head>` sebelum paint; `suppressHydrationWarning` pada `<html>`; tombol toggle membaca state setelah mount (`useSyncExternalStore`).
+- **Aksesibilitas toggle:** `<button>` dengan label dinamis ("Ganti ke tema terang/gelap"), ikon `aria-hidden`, area sentuh ≥ 44px meski visual 36px, focus ring terlihat.
+- **Meta:** `theme-color` untuk kedua skema (`#080D19` / `#F8FAFC`).
+- **Skala & tipografi** (dari FigCraft):
+  - Warna: pasangan Dark (bg `#080D19`, surface `#111827`, border `#263449`, text `#F8FAFC`/`#94A3B8`/`#7C8CA6`, primary `#2563EB`, accent `#3B82F6`, highlight `#60A5FA`, dst.) dan Light (bg `#F8FAFC`, surface `#FFFFFF`, surface-subtle `#EFF6FF`, text `#0F172A`/`#475569`/`#64748B`, dst.) — persis seperti variabel FigCraft, termasuk token glow/artwork per mode.
+  - Spacing 4–120; radius 8/10/16/24/999; container 1200, margin desktop 120, mobile 20, gutter 24, prose 680, narrow 1040.
+  - Tipografi Desktop: Hero 68/70, XL 52/56, LG 40/46, H2 32/38, H3 26/32, H4 20/26, Lead 19/32, Body 16/26, SM 14/22, Label/Caps 12/16 (+1 tracking), Quote 24/34; Mobile: Hero 40/44, Display 34/38, H2 28/34. Style responsif dipetakan per breakpoint (bukan clamp kira-kira) agar sama dengan frame.
+  - Breakpoint kerja: 640/768/1024/1280 (mengikuti repo lain), dengan padding fluid antar 390–1440; **tidak ada frame tablet**, jadi aturan menengah diuji visual dan dikonfirmasi.
+  - Browser floor: Chrome/Edge 111+, Firefox 128+, Safari/iOS 16.4+ (§2).
+- **Print:** tidak dibuat saat launch (D11); opsional pasca-launch (paksa palet terang untuk Resume bila diminta).
+
+---
+
+## 6. Routing & Halaman
+
+Total **10 path per locale → 20 halaman statis**, plus redirect root `/`, halaman 404 (`out/404.html`), `sitemap.xml`, `robots.txt`, `manifest.webmanifest`.
+
+| Route (`/{locale}` …) | Halaman | Frame Desktop D/L | Frame Mobile D/L | Isi utama |
+|---|---|---|---|---|
+| `/` | Redirect | — | — | Redirect statis ke locale terpilih (noindex) |
+| `/{locale}` | Home | 977 / 4127 | 1286 / 4427 | Hero, Selected work (3), Tools, Experience preview, About preview, Contact banner |
+| `/{locale}/about` | About | 1596 / 4700 | 1769 / 4886 | Header, How I work, Values, Toolkit, Education, Currently learning |
+| `/{locale}/projects` | Projects | 1946 / 5051 | 2119 / 5215 | Header, 3 kartu project (+ filter), More on GitHub, Resume & CV rows |
+| `/{locale}/projects/health-pal` | Case study | 7891 / 11400 | 8055 / 11704 | Architecture/status preview, Problem & solution, Key features, Stack & architecture, Evidence, Repo & transparency, Related |
+| `/{locale}/projects/weatherly` | Case study | 2293 / 5355 | 2426 / 5501 | Preview "02", Overview & status, Stack & deliverables, Related (tanpa link repo) |
+| `/{locale}/projects/nutritionist-website` | Case study | 8501 / 12451 | 8665 / 12751 | Preview 3 build, Problem & solution, Key features, Stack & architecture, Availability & previews, Repos & credits, Related |
+| `/{locale}/experience` | Experience | 2558 / 5621 | 2687 / 5763 | Timeline 3 peran, Education & continuous learning |
+| `/{locale}/resume` | Resume & CV | 2818 / 5882 | 2929 / 6006 | Header, kartu profil FH, At a glance (experience, education, skills) |
+| `/{locale}/contact` | Contact | 3280 / 6346 | 3381 / 6460 | Header, email/elsewhere/location, form |
+| `/{locale}/testimonials` | Testimonials | 14016 / 14196 | 14117 / 14297 | Hero, kartu empty state jujur, 3 kartu panduan — **tidak di nav/footer, `noindex`** |
+| `not-found` | 404 | — (tidak didesain) | — | Halaman 404 dari token → `404.html` (dilayani GitHub Pages untuk path tak dikenal) |
+
+- Navigasi utama: Home, About, Projects, Experience, Resume, Contact + CTA `Contact Me` → `/contact`. Language switcher & theme toggle di header desktop & mobile.
+- Link "Related projects" mengikuti frame masing-masing (Health Pal → Weatherly & Nutritionist; Weatherly → Nutritionist; Nutritionist → Weatherly & Health Pal), bukan sekadar cyclic otomatis.
+- `generateStaticParams` untuk `locale` dan `slug`; `dynamicParams = false`. Bukti spike (M1) harus menunjukkan seluruh 20 route ter-prerender sebagai HTML statis.
+- **Root redirect (Terverifikasi polanya):** `app/page.tsx` statis (inline script + meta refresh + `<noscript>`) + root `app/layout.tsx`; metadata `robots: { index: false }`; tanpa middleware.
+- **Project filter (G4):** chip `All / Ongoing / Completed` di atas daftar project di Projects; default All; `<button aria-pressed>`; live region "Showing X of 3 projects" / "Menampilkan X dari 3 proyek"; target sentuh ≥ 44px; **state hanya di memori client — tanpa sinkronisasi query URL / back button**.
+- **Tambahan yang tidak ada di desain (D12):** state drawer mobile terbuka, halaman 404, state form (validasi/error/proses/selesai), UI filter project, layout tablet.
+
+---
+
+## 7. Konten & Aset
+
+### 7.1 Pipeline konten & source of truth (G3)
+
+1. **Ekstrak copy dari 40 frame final** (read-only; file desain tidak diubah), lalu **validasi setiap string terhadap 40 PNG final** — jangan percaya text dump mentah `document.json` (I-10). Gabungkan dengan `portfolio.final-content.json` untuk data/fakta terstruktur dan link.
+2. **Aturan prioritas:** (a) copy ter-render di PNG final = sumber EN untuk semua string terlihat; (b) JSON = sumber fakta/data yang tidak di-render di frame (identitas, URL/social, education/experience data, `career`, link project); (c) README superseded bila berbeda. Semua ketidakcocokan dicatat di `docs/content-decisions.md` dengan frame id + keputusan.
+3. **EN freeze di M0** setelah koreksi §7.2–§7.3 diterapkan; tidak ada perubahan copy EN setelah ID mulai diterjemahkan kecuali koreksi yang dicatat.
+4. Verifikasi ulang klaim + refresh tanggal snapshot (`Snapshot 21 Dec 2026`) saat M2 content freeze (P4).
+5. Draft ID + glosarium → review pemilik → approval (G2/P3).
+6. `validate-content.mjs`: paritas struktur EN/ID, tidak ada field kosong, link wajib ada, konten/link terlarang tidak ada. Zod schema build/test-only.
+7. Sumber konten FigCraft final yang dirujuk: 40 frame final + variabel/style; **bukan** halaman *Components* lama (I-8).
+
+### 7.2 Koreksi konten EN yang disetujui (sebelum terjemahan ID)
+
+- **I-1:** Nutritionist header `CASE STUDY 03 / 05 · GITHUB-VERIFIED` → **`CASE STUDY 03 / 03 · PERSONAL PROJECT`**.
+- **I-2:** Weatherly "Project status" item 03 `Source — public repository on GitHub.` → **`Source — repository not published yet.`**
+- **I-3:** Resume header `EXPERIENCE 2022 — Present` / `3 roles` → **`Sep 2025 — Present`** / **`3 roles since 2022`**.
+- **I-6:** objek `career` tetap di data, **tidak dirender** saat launch.
+- **Copyright footer:** `© {tahun build} Fahreza Haidar Avif. All rights reserved.` — dihitung saat build; bukan tahun hardcode.
+- **About (G3):** heading **"Software engineer, grounded in electronics."**; body = 3 paragraf prosa + pull quote **"Good software starts with clear structure, steady iteration, and honest collaboration."** sesuai frame final — bukan `about.titleEn` / `about.englishStory` JSON yang berbeda. ID diterjemahkan dari copy frame ini.
+
+### 7.3 Koreksi klaim berdasarkan fact-check repo (21 Des 2026)
+
+Semua dicek ke kloning 4 repo publik (`health_pal`, `next_nutritionist`, `svelte_nutritionist`, `jaspr_nutritionists`); klaim tanpa bukti dihapus, bukan dilunakkan (G7).
+
+**Health Pal** — default branch `master`, 331 commit; `lib/` 248 file / 891.619 B; 65 file test / 332 test / ~50,4% tracked coverage (dokumen sprint, Jul 2026); tidak ada `supabase/functions/`:
+
+| Klaim lama di frame | Koreksi |
+|---|---|
+| `100+ COMMITS ON MAIN` | **`331` / `COMMITS`** (branch default `master`, bukan `main`) |
+| `≈ 935 KB DART SOURCE` | **`≈ 892 KB` / `DART SOURCE (LIB/)`** |
+| `Flutter 3.10.3` (di daftar stack) | **`Dart SDK ^3.10.4`** (pubspec hanya mengunci Dart SDK; versi Flutter tidak ada di pubspec) |
+| `skeletonizer + lottie + iconsax` | **`skeletonizer + iconsax`** (lottie ada di pubspec, 0 import) |
+| `Supabase (PostgreSQL, Auth, Storage, Edge Functions)` | **`Supabase (PostgreSQL, Auth, Storage, Postgres RPC)`** |
+| `Edge Functions for atomic or multi-step transactions` | **`Postgres RPC functions (create_appointment, cancel_appointment) for multi-step booking writes`** (tidak ada Edge Functions; ADR 011) |
+| `PostGIS RPC` (bila disebut) | RPC `get_nearby_clinics` memakai SQL **Haversine**, bukan PostGIS |
+| `Cubit/Bloc with sealed Freezed states` | **`Cubit/Bloc with sealed state classes`** (state ditulis manual; `Result<T>` + `Failure` terverifikasi) |
+| `Push notifications: FCM, deep links and in-app inbox` | **`Push notifications: FCM integration and in-app inbox`** (stream tap/deep-link belum dikonsumsi; upsert token ke tabel yang belum ada di migrasi) |
+| `Test coverage — deferred / README reports 0%` (2 baris) | Hapus; ganti **`Tests — 332 tests, ~50% tracked coverage (sprint progress, Jul 2026)`** |
+
+Dipertahankan (terverifikasi): docs (BRD, PRD, API contract, ERD, user flows, 21 page wireframe + 1 component wireframe, 12 TDD, sprint audits), Clean Architecture feature-first, RLS di 10 tabel + index, layar fitur (onboarding 3-slide via PageView, auth, home, doctor search, booking, profile, nearby clinics, settings), "no screenshots/live demo", `go_router (StatefulShellRoute.indexedStack)`.
+
+**Nutritionist Website** — 3 repo publik, 3 demo live HTTP 200, 19 rute konten + 404:
+
+| Klaim lama di frame | Koreksi |
+|---|---|
+| `SvelteKit 5` (di beberapa tempat) | **`SvelteKit 3`** — `SvelteKit 3 + Svelte 5 runes`, label `SvelteKit 3 rebuild` (`@sveltejs/kit 3.5.0`, Svelte 5.60.2) |
+| `TypeScript shared across the three builds` | **`TypeScript in Next.js and SvelteKit; Dart in Jaspr`** |
+| `Responsive mobile drawer with focus handling and Escape close` | **`Responsive mobile drawer; focus handling + Escape close in Next.js and SvelteKit`** (drawer Jaspr tanpa focus trap/Escape/role dialog) |
+
+Dipertahankan (terverifikasi): `7 + 12 PAGES + BLOG ARTICLES` (19 rute konten + 404 = 20; **jangan** menulis "21 pages" — miscount di `COMPARISON.md`); Next 16.5.0 + React 19.3.1 App Router static export; Jaspr 0.23.5 + `jaspr_router` 0.9.0 prerender/hydration, opsi `CONTACT_ENDPOINT` atau mailto; Tailwind 4.3.5 di ketiganya; fitur (pricing toggle, comparison table, FAQ accordion, testimonial pagination, filters/tabs, contact validation + plan prefill + mailto, SEO/OG/Twitter/JSON-LD/sitemap/robots, Urbanist + Material Icons lokal, WebP lokal); tidak ada LICENSE file / GitHub license metadata (Jaspr `package.json` menyebut ISC tanpa file); kredit desain persis + URL Figma ada di 3 README.
+
+Catatan: **jangan** mengutip angka bundle size/Lighthouse dari `COMPARISON.md` sebagai fakta (self-reported, tidak di-rebuild). Kredit README memakai "Fahreza Haydar" — biarkan kredit sesuai README apa adanya (perbaikan README repo eksternal opsional di luar proyek, P7). Snapshot date di-refresh saat M2 freeze (P4).
+
+### 7.4 Aturan konten yang di-enforce
+
+Personal project ≠ pekerjaan perusahaan; Health Pal/Weatherly harus berlabel Ongoing & dummy data bila relevan; rahasia Imperial Healthtech tidak disebut (nama repo internal, source code); hanya 3 project; tidak ada testimoni/angka/link karangan; tidak ada foto pribadi; tidak ada klaim yang tidak terverifikasi (§7.3); kredit/lisensi desain Nutritionist dipertahankan; konten membedakan fakta frame vs data JSON (G3).
+
+### 7.5 Aset
+
+- **5 screenshot Nutritionist** (`nextnutri-home`, `nextnutri-pricing`, `svelte-home`, `svelte-team`, `jaspr-home`; semua **1440×1100**) → **pakai ulang apa adanya** (diambil 21 Des 2026 dari live deployment; tidak perlu capture ulang) → `prepare-images.mjs` (sharp) menghasilkan **AVIF + WebP** beberapa lebar (480/800/1200) + fallback; `<picture>` dengan `width/height`/`aspect-ratio`, `sizes`, `loading="lazy"` untuk yang di bawah fold; alt deskriptif per locale. File mentah hanya di `docs/reference/`, bukan di `public/`.
+- **Hak & kredit (I-9):** bagian `LICENSE, CREDITS & TEAM` di case study dipertahankan; nama template Figma dijadikan **tautan** ke URL Figma komunitas yang sudah tercantum di ketiga README. **Konfirmasi lisensi/ketentuan template = launch gate milik pemilik proyek (P2)** — halaman Figma memblokir fetch otomatis (403), jadi tidak bisa diverifikasi agent. Jika tidak bisa dikonfirmasi → **fallback:** hapus 5 screenshot, pakai artwork CSS seperti Health Pal/Weatherly.
+- **Health Pal & Weatherly:** artwork CSS/SVG (bukan gambar); diagram arsitektur Health Pal dirender sebagai elemen semantik (daftar/heading) agar terbaca screen reader, bukan bitmap.
+- **Brand:** wordmark `// Fahreza Haidar Avif` sebagai SVG; favicon dari mark `//` (SVG + ICO), apple-touch-icon 180px, icon 192/512/maskable; `manifest.webmanifest`; monogram `FH`/`FHA` untuk kartu Resume.
+- **OG image:** **8 gambar** 1200×630 di-generate script dari template token saat build/commit — 2 default (EN/ID) + 6 case study (3 × 2 locale).
+- **Font:** woff2 subset latin — Space Grotesk 700 + Inter 400/500 (hanya bobot yang dipakai), lisensi OFL disertakan (`OFL.txt`), preload font utama, fallback metrics via `next/font/local`.
+- **PNG ekspor desain** hanya untuk QA visual di `docs/reference/exports/` (tidak pernah masuk build).
+- **Artwork:** Signal / Atlas / Orbit / ContactRings pure CSS/SVG, theme-aware.
+
+### 7.6 Kontrak perilaku interaksi (G4)
+
+- **Theme:** lihat §5 (`fha-theme`, default sistem, tanpa opsi "system", sinkron tab, boot script anti-flash).
+- **Bahasa:** switcher `EN | ID` menyimpan `fha-lang` hanya saat diklik; path dipertahankan; `aria-current` pada locale aktif; `<html lang>` sesuai locale.
+- **Filter project:** chip `All / Ongoing / Completed` (default All), `aria-pressed`, live region jumlah hasil, 44px target, tanpa URL sync.
+- **Contact form (`mailto:`):** field Name, Email, Message — semua wajib; email divalidasi format; **tidak ada request jaringan dari situs**. Submit valid → compose `mailto:fahrezahaydar@gmail.com`, subject `Portfolio contact from {name}`, body `Name: … / Email: … / Message: …`, lalu navigasi ke `mailto:`; tampilkan status `aria-live` ("aplikasi email kamu akan terbuka — jika tidak, email langsung ke …" + tautan langsung). Error inline `role="alert"` + ringkasan error + fokus ke field invalid; error saat blur/submit, bukan tiap keystroke. Tidak ada data disimpan/dikirim oleh situs. Email & LinkedIn tetap menonjol di halaman.
+- **Footer year:** `© {tahun build}` dihitung saat build (update setiap rebuild/deploy); tanpa JS client.
+- **Link eksternal:** `target="_blank"` + `rel="noopener noreferrer"` + penanda aksesibel tab baru; link internal tetap tab yang sama.
+- **Motion:** transisi hover/focus saja; menghormati `prefers-reduced-motion`; tanpa animasi scroll.
+
+---
+
+## 8. Fitur Prioritas
+
+| Fitur | Status | Rencana | Fase |
+|---|---|---|---|
+| Dark/Light toggle | Keputusan D5 + terverifikasi Tailwind v4 | `data-theme` + token + `localStorage` `fha-theme`; default sistem; tanpa opsi "system" | M1 |
+| Language switcher + konten ID | Keputusan G2 + terverifikasi next-intl 4.17.4 | next-intl `/en` `/id`; draft ID → review 48 jam → hard gate | M2–M3 |
+| 8 halaman konten EN/ID (20 halaman) | Keputusan | Static export semua route; 404 statis; root redirect statis | M4–M5 |
+| Navbar desktop + drawer mobile | Keputusan | Drawer aksesibel (focus trap, Esc, scroll lock, `inert`) | M3 |
+| Project filters | Keputusan (D14) | Chip Status (All/Ongoing/Completed) di Projects; `aria-pressed`; live region; **tanpa URL sync** | M4 |
+| Contact form | Keputusan (mailto) | Validasi client + `mailto:` fallback + email/LinkedIn menonjol; adapter siap untuk API nanti; kontrak §7.6 | M5 |
+| Testimonials empty state | Keputusan | Halaman jujur tanpa kutipan; data model siap; tidak di nav/footer; `noindex` | M5 |
+| Resume & CV overview | Keputusan (D11) | Tanpa tombol download, tanpa print stylesheet; tautan ke Experience | M5 |
+| SEO lengkap (metadata, hreflang, sitemap, robots, JSON-LD, OG, manifest) | Wajib DoD | §11; sitemap/robots/manifest terverifikasi selalu di-export statis | M5–M6 |
+| 404, redirect root, favicon, manifest | Wajib | §6; `out/404.html` melayani path tak dikenal di GitHub Pages | M3 |
+| Analytics | Tidak ada saat launch | Opsi cookieless ringan bisa ditambah pasca-launch | Pasca-launch |
+| Print stylesheet Resume | Ditunda (D11) | Hanya jika diminta | Pasca-launch |
+
+---
+
+## 9. Yang Di-skip / Ditunda (Tidak Dibangun Sekarang)
+
+**Skip total saat launch:**
+- Link/tombol GitHub Weatherly & URL repo apa pun (termasuk baris `Source — public repository on GitHub` yang sudah dikoreksi).
+- Download CV / file PDF CV.
+- Backend contact form / endpoint pihak ketiga (launch memakai `mailto:`).
+- Varian desain frame ID terpisah (ID mengikuti layout EN).
+- Link Testimonials di navbar/footer; kutipan atau nama testimoni.
+- Blog / Blog Detail dan seluruh struktur artikel.
+- X/Twitter, YouTube, Kaggle, Stack Overflow, Dribbble, Behance.
+- Project di luar 3 final: Union Space/Akselera, NutritionistClone, Ejak DRIWeather, Photographer Portfolio, `weather_forecast`, stream clone, notebeat, dll.
+- Foto pribadi; `github-projects.collection.json` (deprecated); mengubah file FigCraft.
+- Analytics, CMS, print stylesheet Resume.
+
+**Ditunda ke pasca-launch (M8):**
+- 40 visual regression baseline di CI, Lighthouse CI gates (`@lhci/cli` 0.18.0), automated cross-browser matrix.
+- CSP/HSTS/security headers → **hanya mungkin setelah pindah ke server sendiri** (GitHub Pages tidak mendukung custom response header); saat launch hanya `<meta name="referrer">`.
+- Print stylesheet Resume, analytics, contact backend/API, wiring testimoni nyata, monitoring.
+- Migrasi ke server sendiri (P5).
+
+**Guardrail otomatis:** test konten memindai output/konten untuk string/link terlarang di atas dan memastikan link wajib ada (health_pal, 3 repo + 3 demo Nutritionist, GitHub, LinkedIn, Instagram, email).
+
+---
+
+## 10. Testing & QA
+
+Stack: Vitest 5.1.2 + `@testing-library/react` 16.3.3 + jsdom 31.3.0; Playwright 1.66.1 + `@axe-core/playwright` 4.14.1; Lighthouse manual saat launch; `@lhci/cli` 0.18.0 pasca-launch.
+
+### 10.1 Launch gates (harus lolos sebelum deploy produksi)
+
+1. **Static checks:** `tsc --noEmit` (TypeScript 6.0.3), ESLint CLI (`eslint .`, flat config `eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`), Prettier check (`tailwindStylesheet`), `validate-content.mjs` (paritas, guardrails, link internal).
+2. **Unit (Vitest):** schema/validasi konten (Zod), logika filter, helper tema, validasi contact form + builder `mailto:`, helper URL/SEO/JSON-LD.
+3. **E2E (Playwright, disajikan dari `out/`):**
+   - Semua 20 route × locale 200; tidak ada link internal rusak; trailing slash benar; `basePath` kosong.
+   - Language switch mempertahankan halaman; theme toggle persist tanpa flash; `prefers-color-scheme` default.
+   - Drawer mobile: buka/tutup, Esc, fokus kembali, atribut ARIA.
+   - Filter project: hasil, `aria-pressed`, live region.
+   - Contact form: error per field, fokus ke error pertama, aksi `mailto:` benar (bukan request jaringan).
+   - Guardrails konten: tidak ada link Download CV/Weatherly/X/YouTube, tidak ada kutipan testimoni, Testimonials tidak ada di nav, link wajib ada.
+   - Sitemap/robots/hreflang/canonical/JSON-LD valid.
+4. **Aksesibilitas:** `@axe-core/playwright` di setiap route × 2 tema (target **0 pelanggaran serious/critical**) + manual keyboard pass (header, drawer, filter, form) + 1 screen-reader spot check.
+5. **Visual QA manual:** 10 halaman × 2 tema × 2 viewport (1440 & 390) dibandingkan 1:1 terhadap 40 PNG final + breakpoint smoke 768/1024/1280. (Belum ada baseline CI.)
+6. **Lighthouse manual (mobile):** Home, Projects, satu case study, Contact — **Performance ≥ 90, Accessibility/SEO/Best Practices ≥ 95**, tanpa temuan P0.
+7. **Manual:** 200% zoom + keyboard halaman kunci; konten terbaca dengan JS dimatikan; reduced motion dihormati.
+8. **Browser:** floor Chrome/Edge 111+, Firefox 128+, Safari/iOS 16.4+; functional check di 2 versi terakhir Chrome/Edge/Firefox/Safari + iOS Safari 16.4+ & Android Chrome.
+
+### 10.2 Post-launch (ditunda — M8)
+
+- **Visual regression CI:** 40 baseline (10 halaman × 2 tema × 2 viewport) dalam container Linux agar rendering konsisten.
+- **Lighthouse CI gates:** target ketat — Mobile Performance ≥ 95, A11y/SEO/Best Practices 100, LCP < 2,5 dtk lab, CLS < 0,05, INP < 200 ms.
+- **Cross-browser otomatis** (Chromium/Firefox/WebKit) untuk fungsi.
+- **Security headers/CSP** setelah migrasi ke server sendiri; print stylesheet; analytics; contact backend; testimonial data nyata; monitoring.
+
+### 10.3 Manual QA matrix (referensi)
+
+390/768/1024/1280/1440/1920; zoom 200%; reflow 320px; reduced motion; tanpa JS (konten & navigasi tetap terbaca); uji keyboard penuh; uji pembaca layar spot check.
+
+**Target browser:** floor Chrome/Edge 111+, Firefox 128+, Safari/iOS 16.4+ (Terverifikasi: Next 16 + Tailwind v4); target 2 versi terakhir Chrome/Edge/Firefox/Safari, iOS Safari 16.4+, Android Chrome.
+
+---
+
+## 11. SEO
+
+- Metadata unik per halaman & locale: title, description, canonical absolut (dengan `SITE_URL`; `BASE_PATH` kosong), `hreflang` (`en`, `id`, `x-default` → EN), Open Graph (title, description, image 1200×630 per locale/project, url, locale), Twitter `summary_large_image`.
+- `metadataBase` dari `SITE_URL`; `sitemap.ts` berisi semua route terindeks × 2 locale + alternates (exclude `/` redirect, 404, Testimonials karena `noindex`); `robots.ts` allow all + sitemap; `manifest.ts`/webmanifest. **Terverifikasi:** `sitemap.ts`/`robots.ts`/`manifest.ts` selalu di-export statis pada `output: 'export'`.
+- **JSON-LD:** `Person`, `WebSite`, `ProfilePage`/`AboutPage`, `BreadcrumbList` di halaman dalam & case study, `CreativeWork`/`SoftwareSourceCode` untuk project (codeRepository hanya yang valid, demo untuk Nutritionist; **tanpa rating/review karangan**), `inLanguage` per locale. Validasi Rich Results/Schema.
+- Semantik: satu `H1` per halaman sesuai frame, hierarki `H2`/`H3`, link text deskriptif (mis. "Lihat proyek Health Pal" untuk pembaca layar), landmark `header/nav/main/footer`.
+- Halaman 404 benar-benar berstatus 404 di host (`404.html` GitHub Pages); halaman root redirect `noindex`.
+- OG image & favicon diuji di preview share (LinkedIn/WhatsApp/X).
+- `<meta name="referrer" content="strict-origin-when-cross-origin">` (atau setara) di root layout — satu-satunya kontrol header-adjacent yang tersedia di GitHub Pages saat launch.
+
+---
+
+## 12. Deployment
+
+- **Target launch (keputusan D2):** GitHub Pages **user site**.
+  - Repo publik bernama **`fahrezahaydar.github.io`** (belum ada saat planning; buat public sebelum deploy pertama; `gh` CLI tidak terpasang di mesin ini — buat via web GitHub atau install `gh`, push via SSH seperti repo lain). Satu akun hanya boleh punya satu user site (Terverifikasi, GitHub Docs).
+  - URL: **`https://fahrezahaydar.github.io/`** (tanpa subpath) → `SITE_URL=https://fahrezahaydar.github.io`, `BASE_PATH=` kosong, `BASE_PATH` di-set build-time & di-inline (tidak bisa diubah tanpa rebuild). Project site lama (`/next_photograher_portofolio`) tetap berjalan di bawahnya.
+  - Deploy via GitHub Actions custom workflow (Terverifikasi, GitHub Docs): permissions `pages: write`, `id-token: write`; `environment: github-pages`; langkah `actions/configure-pages`, `actions/upload-pages-artifact` (`path: out`), `actions/deploy-pages`. Tag terbaru terverifikasi 21 Des 2026: `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (contoh di docs masih v6/v5/v4/v4 — verifikasi saat implementasi).
+  - `out/404.html` dilayani GitHub Pages untuk path tak dikenal (Terverifikasi, GitHub Docs); `.nojekyll` dipertahankan (harmless; artifact deploy tidak memproses Jekyll sehingga `_next/` aman).
+  - **Tidak ada custom response header** di GitHub Pages (CSP, HSTS, X-Content-Type-Options, dll.) — Terverifikasi via diskusi komunitas GitHub; hanya meta tag yang bisa dipakai saat launch.
+- **Rencana pasca-launch (P5):** migrasi ke server sendiri milik pemilik proyek; `SITE_URL`/`BASE_PATH` + aset relatif membuat perpindahan hanya perubahan env + DNS/HTTP server; saat itu CSP/HSTS/header keamanan bisa diaktifkan (CSP berbasis hash untuk inline boot script, tanpa `unsafe-eval`; `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`; HTTPS + HSTS).
+- **Alternatif yang tidak dipilih:** Vercel (zero-config, preview per PR, custom headers; platform pihak ketiga) dan Cloudflare Pages (`_headers`, Functions; akun tambahan). Didokumentasikan sebagai opsi bila prioritas berubah.
+- **Konfigurasi universal:** static export + env `SITE_URL` (wajib untuk canonical/OG) dan `BASE_PATH` (opsional; kosong untuk user site). `.env.example` disertakan; tidak ada rahasia di repo.
+- **CI (GitHub Actions) di setiap push/PR:** `npm ci` (Node 24 LTS) → typecheck (`tsc --noEmit`) → lint (`eslint .`) → format check → validasi konten → unit test → build → Playwright (+axe) → deploy **hanya dari `main`** bila semua lolos → smoke test URL produksi. Lighthouse CI menyusul pasca-launch.
+
+---
+
+## 13. Aksesibilitas & Performance
+
+**Aksesibilitas — target WCAG 2.2 AA:**
+
+- Skip link; landmark; satu H1; focus ring kontras di kedua tema (`:focus-visible`, offset, tidak tertutup sticky header via `scroll-padding-top`); `prefers-reduced-motion` mematikan transisi non-esensial.
+- Drawer mobile sebagai dialog: `aria-expanded/controls`, focus trap, Esc, fokus kembali ke tombol, latar `inert`, scroll lock.
+- Kontras: token FigCraft sudah teruji (primary text 17:1, secondary 6.9:1, muted 5.2:1, text-on-accent 4.9:1); dicek ulang via axe di kedua tema, termasuk teks di atas `accent-soft`/glow.
+- Bahasa: `<html lang>` per locale; konten visual dekoratif `aria-hidden`; screenshot punya alt deskriptif; diagram arsitektur = list semantik.
+- Form: label eksplisit, hint via `aria-describedby`, error `role="alert"` + ringkasan error + fokus ke field invalid, `autocomplete` (name, email), `type="email"`, status `aria-live` untuk hasil `mailto:`.
+- Filter: `<button aria-pressed>`, live region ("Menampilkan 2 dari 3 proyek"), target sentuh ≥ 44px (toggle/language pill punya hit area diperluas).
+- Link eksternal `target="_blank"` hanya diumumkan dengan penanda aksesibel + `rel="noopener noreferrer"`; link internal tidak buka tab baru.
+
+**Performance — budget (dijaga manual saat launch; CI gates pasca-launch):**
+
+- Mobile: Performance ≥ 95, Accessibility/SEO/Best Practices 100; LCP < 2,5 dtk lab, CLS < 0,05, INP < 200 ms; JS awal ≤ ~120 KB gzip; CSS ≤ ~40 KB gzip; font total ≤ ~120 KB (2–3 woff2). **Launch gate (G5):** Lighthouse manual Perf ≥ 90, A11y/SEO/BP ≥ 95; target ketat + CI pasca-launch.
+- Teknik: 100% HTML statis; RSC + island client minimal; tanpa library ikon/animasi/UI; hero tanpa gambar raster (LCP = teks H1); artwork CSS `radial-gradient` (hindari `backdrop-filter`/blur besar); font self-host + preload + `swap` + fallback metrics; gambar responsif AVIF/WebP dengan dimensi eksplisit; tidak ada third-party script default; asset `/_next/static` immutable di CDN (GitHub Pages).
+
+---
+
+## 14. Urutan Milestone
+
+**Soft target: 14 hari sejak persetujuan dokumen ini (P1, 21 Des 2026) → indikatif 4 Jan 2027.** Estimasi kerja efektif; bergantung pada kecepatan review konten/terjemahan ID.
+
+| Milestone | Isi | Exit criteria | Hari |
+|---|---|---|---|
+| **M0 — Keputusan & pembekuan konten** | Buat `docs/content-decisions.md`; terapkan koreksi §7.2–§7.3; rekonsiliasi copy frame EN vs JSON; EN freeze; **mulai draft ID + glosarium** | EN freeze + log keputusan lengkap; draft ID dalam pengerjaan | 1–2 |
+| **M1 — Fondasi, design system & spike** | `git init` + repo `fahrezahaydar.github.io` (public); scaffold Next 16.5.3 + TS 6.0.3 + Tailwind 4.3.5 + ESLint 10 flat config + Prettier (`tailwindStylesheet`) + Node 24 CI; token tema & tipografi di `globals.css`; font lokal; boot theme script; `next.config` static export + env; `cacheComponents: false`; CI skeleton; **spike static export**: root `app/page.tsx` + root `app/layout.tsx` + `[locale]` + `generateStaticParams` + `dynamicParams=false` + sitemap/robots/manifest + 404 + `BASE_PATH` kosong; putuskan pola i18n (`next/root-params` vs `setRequestLocale`); deploy skeleton ke GitHub Pages | Build skeleton lolos & live di GitHub Pages; spike membuktikan 20 route + metadata files + root redirect + 404 statis; token lolos cek kontras | 1–3 |
+| **M2 — Content layer & i18n** | Ekstraksi copy dari 40 frame + validasi PNG; schema + validator Zod (dev-only); `src/content/en`; **kirim draf ID + glosarium (~hari 4) → review pemilik 48 jam**; verifikasi ulang klaim + refresh snapshot (P4); next-intl routing `/en` `/id`; helper metadata/hreflang | `validate-content` lolos; **ID direview & disetujui (hard gate G2)** — jika belum, eskalasi hari 10 | 3–6 |
+| **M3 — Shell & komponen bersama** | Header/nav desktop, drawer mobile, theme toggle, language switcher, footer, skip link, tombol/badge/section heading, artwork, 404, root redirect | Smoke test + axe shell lolos di 2 tema × 2 locale | 5–8 |
+| **M4 — Halaman batch 1** | Home, About, Projects (+ filter Status tanpa URL sync), Experience — desktop & mobile, 2 tema | Visual QA terhadap frame final disetujui | 7–10 |
+| **M5 — Halaman batch 2 & aset** | 3 Case study (klaim terkoreksi §7.3), Resume, Contact (form mailto), Testimonials; pipeline gambar (AVIF/WebP), 8 OG image, favicon/manifest; kredit template + tautan | Semua 20 halaman selesai; guardrail konten lolos; **konfirmasi lisensi template (P2) dicek sebelum launch** | 9–12 |
+| **M6 — SEO, a11y, performance** | JSON-LD, sitemap/robots, metadata lengkap, meta referrer, audit axe + keyboard, Lighthouse manual, tuning bundle/font/gambar | Launch gate #1–#8 §10.1 tercapai | 11–13 |
+| **M7 — QA final & launch** | Visual QA manual 40 PNG, browser spot-check (floor §10.1), uji 200% zoom/reduced motion/no-JS, deploy produksi ke `https://fahrezahaydar.github.io/`, smoke prod, dokumentasi README dev | Checklist §10.1 + DoD README tercentang; URL produksi live | 12–14 |
+| **M8 — Pasca-launch (ditunda)** | 40 visual baseline CI, Lighthouse CI gates, cross-browser matrix, migrasi ke server sendiri + CSP/HSTS/headers, print stylesheet, analytics, contact backend, testimoni nyata, monitoring | — | Setelah launch |
+
+**Catatan eksekusi M1 (21 Des 2026, lokal — belum deploy):**
+- Terpasang & terverifikasi: Next 16.5.3, React 19.3.1, TypeScript 6.0.3, next-intl 4.17.4, Tailwind 4.3.5 + `@tailwindcss/postcss`, ESLint 10.17.0 + `eslint-config-next` 16.5.3 (flat config), Prettier 3.10.3 + `prettier-plugin-tailwindcss` 0.8.1; Node lokal 22.23.5; CI memakai Node 24. `npm run check`, `npm run lint`, `npm run format:check`, dan `npm run build` lolos.
+- `next build` static export sukses: **26 halaman statis** — root redirect `/`, 20 halaman `/{en,id}/...` (termasuk 3 case study), 404, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`. `out/index.html` berisi redirect script (`fha-lang` tersimpan → bahasa browser → `/en`), meta refresh, `noindex`, dan fallback `<noscript>`; `out/404.html` tersedia; `sitemap.xml` berisi 18 URL terindeks (Testimonials dikecualikan) + `xhtml:link` hreflang; `/en/testimonials/` dan `/id/testimonials/` `noindex`. Halaman stub hanya placeholder spike (diganti M4–M5).
+- Token: 47 variabel warna diekstrak verbatim dari FigCraft (Dark/Light) + radius/container/typography di `globals.css`; utilitas `@theme inline` (`bg-background`, `text-text-primary`, `font-display`, `text-mobile-display`, `md:text-display-lg`, `max-w-measure`, `max-w-narrow`, `rounded-pill`, dll) ter-generate. Kontras token dicek: Dark `text-primary` on `surface` 16.96:1, `text-secondary` 6.92:1, `text-muted` 5.20:1, `text-on-accent` on `primary` 4.94:1; Light `text-primary` 17.85:1, `text-secondary` 7.58:1, `text-muted` 4.76:1 (**di atas `surface-subtle` 4.37:1 — jangan untuk teks normal**), `accent-text` 5.17:1 (**gunakan `accent-text`, bukan `highlight` 2.54:1, untuk tautan/teks aksen di light**).
+- Font: `src/fonts/inter-latin-var.woff2` (48.368 B; bobot 400–500) + `space-grotesk-latin-700.woff2` (12.840 B) + `OFL-Inter.txt` + `OFL-SpaceGrotesk.txt`, dimuat via `next/font/local` (`--font-inter`, `--font-space-grotesk`).
+- Workflow: `.github/workflows/ci.yml` + `deploy.yml` (checkout@v7, setup-node@v7 Node 24, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5) dan `public/.nojekyll` sudah ditulis; belum pernah dijalankan karena repo GitHub belum ada.
+- **Temuan spike i18n:** lihat §4 butir 4 — `setRequestLocale` dipilih; `next/root-params` tidak cocok dengan root layout pass-through.
+- **Tertunda (aksi pemilik):** repo publik **`fahrezahaydar.github.io`** belum ada di GitHub. `git remote origin` sudah diarahkan ke `git@github.com:fahrezahaydar/fahrezahaydar.github.io.git` (SSH auth OK). Setelah repo dibuat (public, kosong tanpa README) → `git push -u origin main` → workflow deploy berjalan → verifikasi URL live `https://fahrezahaydar.github.io/`.
+
+**Dependensi kritis & risiko jadwal:**
+- **Review ID 48 jam (P3)** ada di critical path → draf dikirim ~hari 4; jika lewat hari 10, keputusan eksplisit (geser launch vs opsi lain).
+- **Konfirmasi lisensi template (P2)** harus selesai sebelum M5 berakhir; fallback artwork CSS sudah disiapkan.
+- **Spike static export M1** adalah langkah de-risking utama (root redirect + root layout, metadata routes, static next-intl); gagal di sini berarti revisi arsitektur sebelum halaman dibangun.
+- **Repo `fahrezahaydar.github.io`** harus dibuat public sebelum deploy pertama.
+- **Verifikasi ulang klaim & snapshot (P4)** sebelum ID difinalkan agar tidak ada klaim stale di hari launch.
+
+---
+
+## 15. Referensi & Path
+
+- Brief & handoff: `README.md` (root project)
+- Konten final terstruktur: `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/portfolio.final-content.json`
+- Desain FigCraft editable: `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/personal-portfolio-midnight-blue.figcraft` (jangan diubah)
+- Ekspor PNG final (40 file): `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/personal-portfolio-final-exports/`
+- Aset screenshot project: `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/github-project-assets/`
+- Kuesioner historis: `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/PORTFOLIO_QUESTIONNAIRE.md`
+- Koleksi lama (deprecated, jangan dipakai): `/home/fahrezahaydar/Documents/ArtCraft/Agents/FigCraft/github-projects.collection.json`
+
+**Urutan prioritas bila ada perbedaan (G3):** copy ter-render di 40 PNG final (string terlihat) → `portfolio.final-content.json` (fakta/data tidak di-render & link) → dokumen FigCraft final (layout, warna, tipografi, komponen, variabel) → README superseded. Text dump mentah FigCraft **bukan** sumber konten (I-10).
+
+**Referensi verifikasi (dicek 21 Des 2026):**
+- npm registry: versi & peerDependencies/engines semua paket di §2.
+- Context7: dokumentasi Next.js (static exports, upgrade v16, metadata, next/font/local, ESLint, generateStaticParams); next-intl (routing setup, static export, navigation, root-params); Tailwind CSS (compatibility/browser support, `@theme inline`, dark mode `@custom-variant`, install PostCSS).
+- GitHub Docs: What is GitHub Pages (user site `<owner>.github.io`), Using custom workflows with GitHub Pages, Creating a custom 404 page; GitHub community discussions #54257/#199121 (tidak ada custom response header).
+- `endoflife.date` Node.js (Node 26 Active LTS sejak Okt 2026, Node 24 LTS, Node 22 maintenance).
+- Kloning repo publik untuk fact-check klaim: `health_pal`, `next_nutritionist`, `svelte_nutritionist`, `jaspr_nutritionists` (21 Des 2026).
+
+**Frame mapping lengkap** (Desktop Dark / Desktop Light | Mobile Dark / Mobile Light):
+
+| Halaman | Frame |
+|---|---|
+| Homepage | 977 / 4127 \| 1286 / 4427 |
+| About | 1596 / 4700 \| 1769 / 4886 |
+| Projects | 1946 / 5051 \| 2119 / 5215 |
+| Health Pal | 7891 / 11400 \| 8055 / 11704 |
+| Weatherly | 2293 / 5355 \| 2426 / 5501 |
+| Nutritionist Website | 8501 / 12451 \| 8665 / 12751 |
+| Experience | 2558 / 5621 \| 2687 / 5763 |
+| Resume & CV | 2818 / 5882 \| 2929 / 6006 |
+| Contact | 3280 / 6346 \| 3381 / 6460 |
+| Testimonials | 14016 / 14196 \| 14117 / 14297 |
+
+Halaman **Foundations** (page `1`) dan **Components** (page `2`) hanya referensi design system; jangan dijadikan acuan copy (komponen stale).
