@@ -2,10 +2,15 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { PageStub } from '@/components/PageStub';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { ContactBanner } from '@/components/sections/ContactBanner';
+import { AboutPreview } from './_components/home/AboutPreview';
+import { ExperiencePreview } from './_components/home/ExperiencePreview';
+import { HeroSection } from './_components/home/HeroSection';
+import { SelectedWorkSection } from './_components/home/SelectedWorkSection';
+import { ToolsSection } from './_components/home/ToolsSection';
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -19,6 +24,16 @@ export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { meta } = getContent(locale);
-  return <PageStub route="/" title={meta.home.title} description={meta.home.description} />;
+  const { home } = getContent(locale);
+
+  return (
+    <>
+      <HeroSection hero={home.hero} />
+      <SelectedWorkSection selectedWork={home.selectedWork} />
+      <ToolsSection tools={home.tools} />
+      <ExperiencePreview preview={home.experiencePreview} />
+      <AboutPreview preview={home.aboutPreview} />
+      <ContactBanner />
+    </>
+  );
 }

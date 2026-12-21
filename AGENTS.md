@@ -12,6 +12,13 @@ Default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-f
 
 Single-context. See `docs/agents/domain.md`.
 
+## Component placement
+
+- Page-specific / single-route components live next to that route in a private `_components/` folder (e.g. `src/app/[locale]/about/_components/`, `src/app/[locale]/_components/home/` for Home). `_`-prefixed folders are never routes.
+- Components reused by two or more pages live in `src/components/` (`layout/`, `ui/`, `artwork/`, `sections/`, `projects/`).
+- Components read copy from `src/content` and `src/messages`; no hardcoded copy, no raw hex colours.
+- M4 is delivered per page: M4a Home → M4b About → M4c Projects → M4d Experience; each page replaces its own `PageStub` and adds its own e2e/axe coverage.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

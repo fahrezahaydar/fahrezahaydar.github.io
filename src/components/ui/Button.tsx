@@ -59,6 +59,14 @@ export function Button({
     );
   }
 
+  if (href?.startsWith('#')) {
+    return (
+      <a href={href} className={classes} aria-label={ariaLabel}>
+        {children}
+      </a>
+    );
+  }
+
   if (href) {
     return (
       <Link href={href as never} className={classes} aria-label={ariaLabel}>
