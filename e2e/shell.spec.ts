@@ -147,6 +147,8 @@ test.describe('mobile drawer', () => {
 const AXE_PAGES = [
   { path: '/en/', label: 'home en' },
   { path: '/id/', label: 'home id' },
+  { path: '/en/about/', label: 'about en' },
+  { path: '/id/about/', label: 'about id' },
   { path: '/en/preview/', label: 'preview en' },
   { path: '/id/preview/', label: 'preview id' },
 ] as const;

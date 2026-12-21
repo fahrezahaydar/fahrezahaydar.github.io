@@ -2,10 +2,14 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { PageStub } from '@/components/PageStub';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { AboutHeader } from './_components/AboutHeader';
+import { EducationSection } from './_components/EducationSection';
+import { HowIWorkSection } from './_components/HowIWorkSection';
+import { ToolkitSection } from './_components/ToolkitSection';
+import { ValuesSection } from './_components/ValuesSection';
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -19,6 +23,19 @@ export default async function AboutPage({ params }: PageProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { meta } = getContent(locale);
-  return <PageStub route="/about" title={meta.about.title} description={meta.about.description} />;
+  const { about } = getContent(locale);
+
+  return (
+    <>
+      <AboutHeader header={about.header} />
+      <HowIWorkSection howIWork={about.howIWork} />
+      <ValuesSection values={about.values} />
+      <ToolkitSection toolkit={about.toolkit} />
+      <EducationSection
+        education={about.education}
+        continuousLearning={about.continuousLearning}
+        currentlyLearning={about.currentlyLearning}
+      />
+    </>
+  );
 }
