@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { PageStub } from '@/components/PageStub';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { EducationLearningSection } from './_components/EducationLearningSection';
+import { WorkExperienceSection } from './_components/WorkExperienceSection';
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -23,12 +24,22 @@ export default async function ExperiencePage({ params }: PageProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const { meta } = getContent(locale);
+  const { experience } = getContent(locale);
+
   return (
-    <PageStub
-      route="/experience"
-      title={meta.experience.title}
-      description={meta.experience.description}
-    />
+    <>
+      <header className="pt-12 pb-2 md:pt-16 md:pb-4">
+        <div className="mx-auto flex w-full max-w-site flex-col gap-3 px-5 md:px-10 xl:px-0">
+          <p className="text-label-caps text-accent-text uppercase">{experience.header.eyebrow}</p>
+          <h1 className="font-display text-mobile-hero text-text-primary md:text-display-lg">
+            {experience.header.title}
+          </h1>
+          <p className="max-w-measure text-lead text-text-secondary">{experience.header.lead}</p>
+        </div>
+      </header>
+
+      <WorkExperienceSection work={experience.work} />
+      <EducationLearningSection education={experience.education} />
+    </>
   );
 }
