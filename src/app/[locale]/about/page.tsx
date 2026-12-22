@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { buildJsonLd } from '@/lib/jsonld';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { AboutHeader } from './_components/AboutHeader';
 import { EducationSection } from './_components/EducationSection';
 import { HowIWorkSection } from './_components/HowIWorkSection';
@@ -27,6 +29,7 @@ export default async function AboutPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={buildJsonLd(locale, '/about', getContent(locale))} />
       <AboutHeader header={about.header} />
       <HowIWorkSection howIWork={about.howIWork} />
       <ValuesSection values={about.values} />

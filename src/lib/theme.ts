@@ -1,5 +1,12 @@
 import { THEME_STORAGE_KEY } from './site';
 
+export type Theme = 'dark' | 'light';
+
+/** Pure helper used by ThemeToggle: flips dark ↔ light. */
+export function nextTheme(current: Theme): Theme {
+  return current === 'dark' ? 'light' : 'dark';
+}
+
 /**
  * Inline script injected in <head> before paint. Applies the saved explicit
  * theme (localStorage `fha-theme`) or falls back to the OS preference, keeps

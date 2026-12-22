@@ -39,7 +39,7 @@ test.describe('projects page (M4c)', () => {
     await expect(ongoing).toHaveAttribute('aria-pressed', 'true');
     await expect(all).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('main article')).toHaveCount(2);
-    await expect(page.locator('main article').getByRole('heading', { level: 3 })).toHaveText([
+    await expect(page.locator('main article').getByRole('heading', { level: 2 })).toHaveText([
       'Health Pal',
       'Weatherly',
     ]);
@@ -49,7 +49,7 @@ test.describe('projects page (M4c)', () => {
     await completed.click();
     await expect(completed).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('main article')).toHaveCount(1);
-    await expect(page.locator('main article').getByRole('heading', { level: 3 })).toHaveText(
+    await expect(page.locator('main article').getByRole('heading', { level: 2 })).toHaveText(
       'Nutritionist Website',
     );
     await expect(page.getByText('Showing 1 of 3 projects')).toBeVisible();

@@ -21,6 +21,8 @@ type ProjectCardProps = {
   card: ProjectCardData;
   /** `featured` = large horizontal Health Pal card; `standard` = vertical card. */
   variant?: 'featured' | 'standard';
+  /** Heading level: h3 when nested under a section h2 (Home), h2 at top level (Projects). */
+  headingLevel?: 'h2' | 'h3';
   className?: string;
 };
 
@@ -28,7 +30,13 @@ type ProjectCardProps = {
  * Shared project card (Home + Projects in M4). Copy comes entirely from the
  * content layer; artwork is decorative CSS/SVG selected by project id.
  */
-export function ProjectCard({ card, variant = 'standard', className }: ProjectCardProps) {
+export function ProjectCard({
+  card,
+  variant = 'standard',
+  headingLevel = 'h3',
+  className,
+}: ProjectCardProps) {
+  const Heading = headingLevel;
   const tags = (
     <ul className="flex flex-wrap gap-2">
       {card.tags.map((tag) => (
@@ -56,9 +64,9 @@ export function ProjectCard({ card, variant = 'standard', className }: ProjectCa
         </div>
         <div className="flex flex-col gap-4 p-6 pt-2 lg:justify-center lg:py-8 lg:pr-8 lg:pl-4">
           <p className="text-caption-medium text-accent-text">{card.index}</p>
-          <h3 className="font-display text-mobile-h2 text-text-primary md:text-heading-h2">
+          <Heading className="font-display text-mobile-h2 text-text-primary md:text-heading-h2">
             {card.name}
-          </h3>
+          </Heading>
           <p className="max-w-measure text-body-md text-text-secondary">{card.description}</p>
           {tags}
           <div className="mt-2 border-t border-border pt-3 lg:mt-4">{link}</div>
@@ -81,7 +89,7 @@ export function ProjectCard({ card, variant = 'standard', className }: ProjectCa
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="text-caption-medium text-accent-text">{card.index}</p>
-        <h3 className="font-display text-heading-h3 text-text-primary">{card.name}</h3>
+        <Heading className="font-display text-heading-h3 text-text-primary">{card.name}</Heading>
         <p className="text-body-sm text-text-secondary">{card.description}</p>
         {tags}
         <div className="mt-auto border-t border-border pt-3">{link}</div>

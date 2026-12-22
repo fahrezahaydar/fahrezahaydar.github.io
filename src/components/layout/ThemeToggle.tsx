@@ -3,8 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { THEME_STORAGE_KEY } from '@/lib/site';
-
-type Theme = 'dark' | 'light';
+import { nextTheme, type Theme } from '@/lib/theme';
 
 function subscribe(onChange: () => void) {
   const root = document.documentElement;
@@ -66,7 +65,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const root = document.documentElement;
     const current: Theme = root.dataset.theme === 'light' ? 'light' : 'dark';
-    const next: Theme = current === 'dark' ? 'light' : 'dark';
+    const next: Theme = nextTheme(current);
     root.dataset.theme = next;
     root.style.colorScheme = next;
     try {

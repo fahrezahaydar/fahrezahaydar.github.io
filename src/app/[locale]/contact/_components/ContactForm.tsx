@@ -5,13 +5,15 @@ import { useTranslations } from 'next-intl';
 import { site } from '@/content/site';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
+import {
+  buildMailtoDraft,
+  CONTACT_FIELD_ORDER,
+  validateContactField,
+  type ContactField as FieldName,
+  type ContactValues as Values,
+} from './contactForm';
 
-type FieldName = 'name' | 'email' | 'message';
-type Values = Record<FieldName, string>;
 type Touched = Partial<Record<FieldName, boolean>>;
-
-const FIELD_ORDER: FieldName[] = ['name', 'email', 'message'];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputClass =
   'border-border bg-input-background text-text-primary placeholder:text-text-muted focus-visible:border-highlight aria-invalid:border-error w-full rounded-md border px-3.5 py-3 text-body-sm transition-colors';
@@ -41,25 +43,18 @@ export function ContactForm() {
   };
 
   const validate = (field: FieldName, current: Values): string | undefined => {
-    if (field === 'name') {
-      return current.name.trim() ? undefined : t('errorNameRequired');
-    }
-    if (field === 'email') {
-      const email = current.email.trim();
-      if (!email) return t('errorEmailRequired');
-      return EMAIL_PATTERN.test(email) ? undefined : t('errorEmailInvalid');
-    }
-    return current.message.trim() ? undefined : t('errorMessageRequired');
+    const key = validateContactField(field, current);
+    return key ? t(key) : undefined;
   };
 
   const errors: Partial<Record<FieldName, string>> = {};
-  for (const field of FIELD_ORDER) {
+  for (const field of CONTACT_FIELD_ORDER) {
     if (touched[field]) {
       const message = validate(field, values);
       if (message) errors[field] = message;
     }
   }
-  const visibleErrors = FIELD_ORDER.map((field) => errors[field]).filter(
+  const visibleErrors = CONTACT_FIELD_ORDER.map((field) => errors[field]).filter(
     (message): message is string => Boolean(message),
   );
 
@@ -77,7 +72,7 @@ export function ContactForm() {
     event.preventDefault();
     setSubmitted(true);
 
-    for (const field of FIELD_ORDER) {
+    for (const field of CONTACT_FIELD_ORDER) {
       const message = validate(field, values);
       if (message) {
         setTouched({ name: true, email: true, message: true });
@@ -89,10 +84,12 @@ export function ContactForm() {
 
     const name = values.name.trim();
     const email = values.email.trim();
-    const message = values.message.trim();
-    const subject = t('mailtoSubject', { name });
-    const body = `${t('mailtoBodyName', { name })}\n${t('mailtoBodyEmail', { email })}\n\n${message}`;
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const href = buildMailtoDraft(values, {
+      to: site.email,
+      subject: t('mailtoSubject', { name }),
+      nameLine: t('mailtoBodyName', { name }),
+      emailLine: t('mailtoBodyEmail', { email }),
+    });
 
     setMailtoHref(href);
     window.location.href = href;

@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { buildJsonLd } from '@/lib/jsonld';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { EducationLearningSection } from './_components/EducationLearningSection';
 import { WorkExperienceSection } from './_components/WorkExperienceSection';
 
@@ -28,6 +30,7 @@ export default async function ExperiencePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={buildJsonLd(locale, '/experience', getContent(locale))} />
       <header className="pt-12 pb-2 md:pt-16 md:pb-4">
         <div className="mx-auto flex w-full max-w-site flex-col gap-3 px-5 md:px-10 xl:px-0">
           <p className="text-label-caps text-accent-text uppercase">{experience.header.eyebrow}</p>

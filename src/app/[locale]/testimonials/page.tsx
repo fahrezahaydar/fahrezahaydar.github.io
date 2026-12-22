@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { buildJsonLd } from '@/lib/jsonld';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { HowItWorksSection } from './_components/HowItWorksSection';
 import { TestimonialsHero } from './_components/TestimonialsHero';
 
@@ -30,6 +32,7 @@ export default async function TestimonialsPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={buildJsonLd(locale, '/testimonials', getContent(locale))} />
       <TestimonialsHero content={testimonials} />
       <HowItWorksSection howItWorks={testimonials.howItWorks} />
     </>

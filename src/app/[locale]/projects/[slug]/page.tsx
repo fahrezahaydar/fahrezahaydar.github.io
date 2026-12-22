@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { buildJsonLd } from '@/lib/jsonld';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { PROJECT_SLUGS, type ProjectSlug } from '@/lib/routes';
 import { HealthPalCaseStudy } from './_components/health-pal/HealthPalCaseStudy';
 import { NutritionistCaseStudy } from './_components/nutritionist/NutritionistCaseStudy';
@@ -42,12 +44,27 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const content = getContent(locale);
 
   if (slug === 'weatherly') {
-    return <WeatherlyCaseStudy content={content.caseStudies.weatherly} />;
+    return (
+      <>
+        <JsonLd data={buildJsonLd(locale, '/projects/weatherly', content)} />
+        <WeatherlyCaseStudy content={content.caseStudies.weatherly} />
+      </>
+    );
   }
 
   if (slug === 'health-pal') {
-    return <HealthPalCaseStudy content={content.caseStudies.healthPal} />;
+    return (
+      <>
+        <JsonLd data={buildJsonLd(locale, '/projects/health-pal', content)} />
+        <HealthPalCaseStudy content={content.caseStudies.healthPal} />
+      </>
+    );
   }
 
-  return <NutritionistCaseStudy content={content.caseStudies.nutritionist} />;
+  return (
+    <>
+      <JsonLd data={buildJsonLd(locale, '/projects/nutritionist-website', content)} />
+      <NutritionistCaseStudy content={content.caseStudies.nutritionist} />
+    </>
+  );
 }

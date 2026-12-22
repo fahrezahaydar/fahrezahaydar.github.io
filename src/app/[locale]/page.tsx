@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
+import { buildJsonLd } from '@/lib/jsonld';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ContactBanner } from '@/components/sections/ContactBanner';
 import { AboutPreview } from './_components/home/AboutPreview';
 import { ExperiencePreview } from './_components/home/ExperiencePreview';
@@ -28,6 +30,7 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={buildJsonLd(locale, '/', getContent(locale))} />
       <HeroSection hero={home.hero} />
       <SelectedWorkSection selectedWork={home.selectedWork} />
       <ToolsSection tools={home.tools} />

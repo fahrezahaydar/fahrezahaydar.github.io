@@ -5,10 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { ProjectsContent } from '@/content/schema';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { cn } from '@/lib/cn';
-
-type StatusFilter = 'all' | 'ongoing' | 'completed';
-
-const FILTERS: StatusFilter[] = ['all', 'ongoing', 'completed'];
+import { filterProjects, PROJECT_FILTERS, type ProjectStatusFilter } from '@/lib/projects';
 
 /**
  * Projects list + Status filter (client island, M4c):
@@ -18,16 +15,16 @@ const FILTERS: StatusFilter[] = ['all', 'ongoing', 'completed'];
  */
 export function ProjectsExplorer({ cards }: { cards: ProjectsContent['cards'] }) {
   const t = useTranslations('ProjectsFilter');
-  const [status, setStatus] = useState<StatusFilter>('all');
+  const [status, setStatus] = useState<ProjectStatusFilter>('all');
 
-  const visible = status === 'all' ? cards : cards.filter((card) => card.status === status);
+  const visible = filterProjects(cards, status);
   const [featured, ...rest] = cards;
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div role="group" aria-label={t('label')} className="flex flex-wrap gap-2">
-          {FILTERS.map((key) => {
+          {PROJECT_FILTERS.map((key) => {
             const active = key === status;
             return (
               <button
@@ -54,17 +51,17 @@ export function ProjectsExplorer({ cards }: { cards: ProjectsContent['cards'] })
 
       {status === 'all' ? (
         <div className="flex flex-col gap-6">
-          {featured ? <ProjectCard card={featured} variant="featured" /> : null}
+          {featured ? <ProjectCard card={featured} variant="featured" headingLevel="h2" /> : null}
           <div className="grid gap-6 md:grid-cols-2">
             {rest.map((card) => (
-              <ProjectCard key={card.id} card={card} variant="standard" />
+              <ProjectCard key={card.id} card={card} variant="standard" headingLevel="h2" />
             ))}
           </div>
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
           {visible.map((card) => (
-            <ProjectCard key={card.id} card={card} variant="standard" />
+            <ProjectCard key={card.id} card={card} variant="standard" headingLevel="h2" />
           ))}
         </div>
       )}

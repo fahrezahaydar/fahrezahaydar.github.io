@@ -17,7 +17,8 @@
     "validate:content": "node scripts/validate-content.mjs",
     "test:e2e": "playwright test",
     "serve:out": "node scripts/serve-out.mjs",
-    "prepare:images": "node scripts/prepare-images.mjs"
+    "prepare:images": "node scripts/prepare-images.mjs",
+    "test:unit": "vitest run"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -39,6 +40,8 @@
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2",
     "zod": "4.6.7"
   }
 }
