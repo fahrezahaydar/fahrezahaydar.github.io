@@ -76,19 +76,6 @@ test.describe('shell — theme & language', () => {
       `© ${new Date().getFullYear()} Fahreza Haidar Avif. All rights reserved.`,
     );
   });
-
-  test('preview page is noindex, unlinked from nav and excluded from sitemap', async ({
-    page,
-    request,
-  }) => {
-    await page.goto('/en/preview/');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(
-      page.locator('header nav a[href*="/preview"], footer a[href*="/preview"]'),
-    ).toHaveCount(0);
-    const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap).not.toContain('/preview/');
-  });
 });
 
 test.describe('mobile drawer', () => {
@@ -165,8 +152,6 @@ const AXE_PAGES = [
   { path: '/id/projects/health-pal/', label: 'health-pal id' },
   { path: '/en/projects/nutritionist-website/', label: 'nutritionist en' },
   { path: '/id/projects/nutritionist-website/', label: 'nutritionist id' },
-  { path: '/en/preview/', label: 'preview en' },
-  { path: '/id/preview/', label: 'preview id' },
 ] as const;
 
 for (const theme of ['light', 'dark'] as const) {

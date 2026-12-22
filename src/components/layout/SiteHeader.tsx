@@ -14,7 +14,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-site items-center justify-between gap-3 px-5 md:px-10 xl:px-0">
         <BrandMark />
         <DesktopNav />
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-1 sm:gap-2.5">
           <ThemeToggle />
           <LanguageSwitcher />
           <div className="hidden lg:block">

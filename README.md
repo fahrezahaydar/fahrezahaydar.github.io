@@ -410,3 +410,47 @@ Salin prompt berikut di session baru bersama README ini:
 - **Monogram:** huruf `//` + wordmark Fahreza Haidar Avif di desain; logo/ikon final dapat memakai monogram FH/FHA.
 - **Font:** Space Grotesk (Google Fonts) & Inter (Google Fonts) — cek lisensi sebelum bundling.
 - **Sumber konten final:** `portfolio.final-content.json` dan dokumen FigCraft final. File lama (`github-projects.collection.json`) sudah ditandai deprecated dan tidak boleh dipakai sebagai sumber konten.
+
+---
+
+## 14. Panduan Developer (implementasi selesai — 22 Des 2026)
+
+> **Live:** https://fahrezahaydar.github.io/ · **Repo:** `fahrezahaydar.github.io` (branch `main`) · **Stack:** Next.js 16.5.3 (static export) + React 19.3.1 + TypeScript 6.0.3 + Tailwind CSS 4.3.5 + next-intl 4.17.4.
+> **Catatan:** dokumen ini adalah brief awal; rencana teknis & keputusan lengkap ada di `PLANNING.md`, log konten di `docs/content-decisions.md`, laporan QA di `docs/qa/lighthouse-m6.md`.
+
+### Perintah
+| Perintah | Fungsi |
+|---|---|
+| `npm install` | Install dependencies (Node `>=22.22.2`; CI memakai Node 24) |
+| `npm run dev` | Dev server lokal |
+| `npm run build` | Static export ke `out/` (26 halaman statis) |
+| `npm run check` | `tsc --noEmit` |
+| `npm run lint` | ESLint CLI (flat config `eslint-config-next`) |
+| `npm run format` / `format:check` | Prettier + plugin Tailwind |
+| `npm run validate:content` | Validator konten EN/ID (Zod, paritas, link wajib/terlarang, fakta terkoreksi) |
+| `npm run test:unit` | Vitest (20 unit test: schema, filter, contact/mailto, tema, SEO/JSON-LD) |
+| `npm run test:e2e` | Playwright + axe terhadap `out/` (117 test) — jalankan `npm run build` dulu & `npx playwright install chromium` |
+| `npm run prepare:images` | Regenerate 30 screenshot AVIF/WebP (480/800/1200), 8 OG image 1200×630, favicon/ikon — sumber raw di `docs/reference/project-assets/` |
+
+### Environment
+- `SITE_URL` — origin absolut untuk canonical/hreflang/OG/sitemap/JSON-LD (default `https://fahrezahaydar.github.io`).
+- `BASE_PATH` — kosong untuk GitHub Pages user site; diisi hanya bila di-host di subpath.
+- Contoh di `.env.example`; tidak ada rahasia di repo. Konfigurasi ada di `next.config.ts`.
+
+### Struktur & konvensi
+- **Konten:** `src/content/{en,id}/` (per halaman + `caseStudies/`), `src/content/site.ts` (fakta netral locale), `src/messages/{en,id}.json` (UI chrome). Komponen tidak menyimpan copy & tidak memakai hex mentah — semua lewat token di `src/app/globals.css`.
+- **Komponen:** shared di `src/components/{layout,ui,artwork,sections,projects,seo}/`; komponen khusus satu route di folder privat `_components/` route tersebut, mis. `src/app/[locale]/_components/home/`, `about/_components/`, `projects/_components/`, `projects/[slug]/_components/{weatherly,health-pal,nutritionist}/`, `contact/_components/`, `resume/_components/`, `experience/_components/`, `testimonials/_components/`.
+- **i18n:** next-intl static export dengan `setRequestLocale` di `[locale]/layout.tsx` + tiap page; prefix selalu `/en/` `/id/`; redirect statis di `src/app/page.tsx` (stored `fha-lang` → browser → EN).
+- **SEO:** `src/lib/seo.ts` (`buildPageMetadata`, `ogImagePath`), `src/lib/jsonld.ts` (`buildJsonLd`), metadata routes `src/app/{sitemap,robots,manifest}.ts`.
+- **Tema:** token Dark/Light di `globals.css`, boot script inline di `src/lib/theme.ts`, toggle `ThemeToggle` (`fha-theme`).
+- **Testing:** `src/tests/*.test.ts` (Vitest), `e2e/*.spec.ts` (Playwright + axe + invariant SEO/a11y/responsif), `scripts/serve-out.mjs` (server statis untuk E2E/smoke).
+- **Aset:** raw screenshot hanya di `docs/reference/project-assets/`; hasil olahan di `public/images/`; ikon di `public/icons/` + `public/favicon.*`.
+
+### CI / Deploy
+- `.github/workflows/ci.yml` — untuk push non-`main` & PR: typecheck → lint → format → validate content → unit test → build → install Playwright Chromium → E2E + axe.
+- `.github/workflows/deploy.yml` — push ke `main`: langkah yang sama lalu upload artifact `out/` dan deploy ke GitHub Pages (source: GitHub Actions). URL live: https://fahrezahaydar.github.io/.
+
+### Sebelum launch (tindakan pemilik)
+- **P3** — review & setujui seluruh copy Bahasa Indonesia (`src/content/id/`, `src/messages/id.json`, glosarium `docs/content-decisions.md` §6).
+- **P2** — konfirmasi lisensi/ketentuan template Figma Nutritionist & hak tampil screenshot (fallback: artwork CSS).
+- Spot-check manual browser (Safari/Firefox/iOS) & pembaca layar; target launch 4 Januari 2027.

@@ -66,7 +66,7 @@ test.describe('metadata, OG images & icons (M5g)', () => {
     }
   });
 
-  test('pages link favicon SVG/ICO and apple-touch-icon; preview/root also carry the favicon', async ({
+  test('pages link favicon SVG/ICO and apple-touch-icon; the root redirect also carries the favicon', async ({
     page,
     request,
   }) => {
@@ -79,8 +79,8 @@ test.describe('metadata, OG images & icons (M5g)', () => {
       page.locator('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]'),
     ).toHaveCount(1);
 
-    await page.goto('/en/preview/');
-    await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toHaveCount(1);
+    const rootHtml = await (await request.get('/')).text();
+    expect(rootHtml).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>');
 
     const faviconSvg = await request.get('/favicon.svg');
     expect(faviconSvg.status()).toBe(200);

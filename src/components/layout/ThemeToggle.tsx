@@ -81,7 +81,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       data-testid="theme-toggle"
-      className="inline-flex h-11 w-[68px] items-center justify-center rounded-pill"
+      className="inline-flex h-11 w-[60px] items-center justify-center rounded-pill sm:w-[68px]"
     >
       <span
         aria-hidden="true"

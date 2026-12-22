@@ -31,7 +31,7 @@ export async function BrandMark({ className }: { className?: string }) {
       <BrandGlyph className="h-[18px] w-auto text-accent" />
       <span className="font-display text-[18px] leading-none font-bold tracking-[-0.3px] md:text-[19px]">
         <span className="hidden sm:inline">{site.fullName}</span>
-        <span className="sm:hidden">{site.shortName}</span>
+        <span className="hidden min-[360px]:inline sm:hidden">{site.shortName}</span>
       </span>
     </Link>
   );
