@@ -90,5 +90,9 @@
     "description": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
     "homeEn": "English homepage",
     "homeId": "Beranda Bahasa Indonesia"
+  },
+  "CaseStudy": {
+    "coreStack": "STACK UTAMA",
+    "alsoInRepo": "JUGA ADA DI REPO"
   }
 }

@@ -7,6 +7,7 @@ import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
 import { PROJECT_SLUGS, type ProjectSlug } from '@/lib/routes';
+import { HealthPalCaseStudy } from './_components/health-pal/HealthPalCaseStudy';
 import { WeatherlyCaseStudy } from './_components/weatherly/WeatherlyCaseStudy';
 
 export const dynamicParams = false;
@@ -42,6 +43,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   if (slug === 'weatherly') {
     return <WeatherlyCaseStudy content={content.caseStudies.weatherly} />;
+  }
+
+  if (slug === 'health-pal') {
+    return <HealthPalCaseStudy content={content.caseStudies.healthPal} />;
   }
 
   const meta = content.meta[META_KEY[slug]];

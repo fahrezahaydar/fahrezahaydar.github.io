@@ -90,5 +90,9 @@
     "description": "The page you are looking for does not exist or has moved.",
     "homeEn": "English homepage",
     "homeId": "Beranda Bahasa Indonesia"
+  },
+  "CaseStudy": {
+    "coreStack": "CORE STACK",
+    "alsoInRepo": "ALSO IN THE REPO"
   }
 }
