@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { PageStub } from '@/components/PageStub';
 import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
 import { PROJECT_SLUGS, type ProjectSlug } from '@/lib/routes';
 import { HealthPalCaseStudy } from './_components/health-pal/HealthPalCaseStudy';
+import { NutritionistCaseStudy } from './_components/nutritionist/NutritionistCaseStudy';
 import { WeatherlyCaseStudy } from './_components/weatherly/WeatherlyCaseStudy';
 
 export const dynamicParams = false;
@@ -49,6 +49,5 @@ export default async function CaseStudyPage({ params }: PageProps) {
     return <HealthPalCaseStudy content={content.caseStudies.healthPal} />;
   }
 
-  const meta = content.meta[META_KEY[slug]];
-  return <PageStub route={`/projects/${slug}`} title={meta.title} description={meta.description} />;
+  return <NutritionistCaseStudy content={content.caseStudies.nutritionist} />;
 }

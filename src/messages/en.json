@@ -93,6 +93,8 @@
   },
   "CaseStudy": {
     "coreStack": "CORE STACK",
-    "alsoInRepo": "ALSO IN THE REPO"
+    "alsoInRepo": "ALSO IN THE REPO",
+    "alsoInRepos": "ALSO IN THE REPOS",
+    "implementationOverview": "IMPLEMENTATION OVERVIEW"
   }
 }

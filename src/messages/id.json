@@ -93,6 +93,8 @@
   },
   "CaseStudy": {
     "coreStack": "STACK UTAMA",
-    "alsoInRepo": "JUGA ADA DI REPO"
+    "alsoInRepo": "JUGA ADA DI REPO",
+    "alsoInRepos": "JUGA ADA DI REPO",
+    "implementationOverview": "RINGKASAN IMPLEMENTASI"
   }
 }

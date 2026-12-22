@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "validate:content": "node scripts/validate-content.mjs",
     "test:e2e": "playwright test",
-    "serve:out": "node scripts/serve-out.mjs"
+    "serve:out": "node scripts/serve-out.mjs",
+    "prepare:images": "node scripts/prepare-images.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -35,6 +36,7 @@
     "eslint-config-next": "16.5.3",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "zod": "4.6.7"
