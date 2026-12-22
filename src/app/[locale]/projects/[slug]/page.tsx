@@ -7,6 +7,7 @@ import { getContent } from '@/content';
 import { routing } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/seo';
 import { PROJECT_SLUGS, type ProjectSlug } from '@/lib/routes';
+import { WeatherlyCaseStudy } from './_components/weatherly/WeatherlyCaseStudy';
 
 export const dynamicParams = false;
 
@@ -37,6 +38,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale) || !isProjectSlug(slug)) notFound();
   setRequestLocale(locale);
-  const meta = getContent(locale).meta[META_KEY[slug]];
+  const content = getContent(locale);
+
+  if (slug === 'weatherly') {
+    return <WeatherlyCaseStudy content={content.caseStudies.weatherly} />;
+  }
+
+  const meta = content.meta[META_KEY[slug]];
   return <PageStub route={`/projects/${slug}`} title={meta.title} description={meta.description} />;
 }

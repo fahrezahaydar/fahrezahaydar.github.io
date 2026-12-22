@@ -50,7 +50,8 @@
   "Common": {
     "openToOpportunities": "Terbuka untuk peluang",
     "opensInNewTab": "(membuka di tab baru)",
-    "backToHome": "Kembali ke beranda"
+    "backToHome": "Kembali ke beranda",
+    "github": "GitHub"
   },
   "ProjectsFilter": {
     "label": "Saring proyek berdasarkan status",

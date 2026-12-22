@@ -50,7 +50,8 @@
   "Common": {
     "openToOpportunities": "Open to opportunities",
     "opensInNewTab": "(opens in a new tab)",
-    "backToHome": "Go to the homepage"
+    "backToHome": "Go to the homepage",
+    "github": "GitHub"
   },
   "ProjectsFilter": {
     "label": "Filter projects by status",
