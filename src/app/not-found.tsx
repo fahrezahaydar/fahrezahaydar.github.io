@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { assetPath } from '@/lib/assets';
 import { inter, spaceGrotesk } from '@/lib/fonts';
 
 export const metadata: Metadata = {
@@ -15,6 +16,8 @@ export default function NotFound() {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <head>
+        <link rel="icon" href={assetPath('/favicon.svg')} type="image/svg+xml" />
+        <link rel="icon" href={assetPath('/favicon.ico')} sizes="32x32" />
         <meta name="theme-color" content="#080D19" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
       </head>

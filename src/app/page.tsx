@@ -1,3 +1,4 @@
+import { assetPath } from '@/lib/assets';
 import { LOCALE_STORAGE_KEY } from '@/lib/site';
 
 /**
@@ -17,6 +18,8 @@ export default function RootRedirectPage() {
         <meta name="robots" content="noindex" />
         <meta httpEquiv="refresh" content={`0; url=${fallbackHref}`} />
         <title>Fahreza Haidar Avif</title>
+        <link rel="icon" href={assetPath('/favicon.svg')} type="image/svg+xml" />
+        <link rel="icon" href={assetPath('/favicon.ico')} sizes="32x32" />
         <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
       </head>
       <body>

@@ -135,7 +135,13 @@ Catatan: frame Mobile lama di FigCraft **tidak diubah** (file desain read-only);
 - 37 pola terlarang (fitur yang di-skip, prop stale FigCraft, klaim lama yang ditolak).
 - Fakta hasil koreksi wajib muncul (331, ≈ 892 KB, 332 tests, SvelteKit 3, Dart SDK ^3.10.4, Postgres RPC, Sep 2025 — Present/Sekarang, 3 roles/peran since/sejak 2022, repository not published yet, CASE STUDY/STUDI KASUS 03 / 03).
 
-## 9. Tindakan terbuka
+## 9. Aset & OG (M5g)
+
+- Ikon/favicon dibuat dari mark `//` (midnight blue + gradient biru) oleh `scripts/prepare-images.mjs`; 8 OG image 1200×630 di-generate script yang sama ke `public/images/og/`.
+- Teks OG: eyebrow/title diambil dari konten (`home.hero`, `caseStudies.*.header`); subtitle default = `role — core stack`, subtitle case study = ringkasan faktual 1 kalimat di `OG_SUBTITLES` dalam script (Belum di-review pemilik sebagai copy final — dapat disesuaikan saat review P3).
+- Raw 5 screenshot tetap hanya di `docs/reference/project-assets/`; hasil olahan AVIF/WebP ada di `public/images/projects/nutritionist/`.
+
+## 10. Tindakan terbuka
 
 - **P3** — review & setujui copy ID (pemilik proyek).
 - **P2** — konfirmasi lisensi template Figma (launch gate; fallback artwork CSS).

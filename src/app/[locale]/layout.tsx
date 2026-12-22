@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { assetPath } from '@/lib/assets';
 import { inter, spaceGrotesk } from '@/lib/fonts';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { themeBootScript } from '@/lib/theme';
@@ -32,6 +33,13 @@ export async function generateMetadata({
     title: {
       default: t('name'),
       template: `%s — ${SITE_NAME}`,
+    },
+    icons: {
+      icon: [
+        { url: assetPath('/favicon.svg'), type: 'image/svg+xml' },
+        { url: assetPath('/favicon.ico'), sizes: '32x32', type: 'image/x-icon' },
+      ],
+      apple: [{ url: assetPath('/apple-touch-icon.png'), sizes: '180x180', type: 'image/png' }],
     },
   };
 }
