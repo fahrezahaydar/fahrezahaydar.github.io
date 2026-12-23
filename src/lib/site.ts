@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fahrezahaydar.github.io'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portofolio.ejcrafts.web.id'
 ).replace(/\/+$/, '');
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');

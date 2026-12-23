@@ -3,7 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const rawBase = process.env.BASE_PATH ?? '';
 const basePath = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
-const siteUrl = (process.env.SITE_URL ?? 'https://fahrezahaydar.github.io').replace(/\/+$/, '');
+const siteUrl = (process.env.SITE_URL ?? 'https://portofolio.ejcrafts.web.id').replace(/\/+$/, '');
 
 const nextConfig: NextConfig = {
   output: 'export',

@@ -415,7 +415,7 @@ Salin prompt berikut di session baru bersama README ini:
 
 ## 14. Panduan Developer (implementasi selesai — 22 Des 2026)
 
-> **Live:** https://fahrezahaydar.github.io/ · **Repo:** `fahrezahaydar.github.io` (branch `main`) · **Stack:** Next.js 16.5.3 (static export) + React 19.3.1 + TypeScript 6.0.3 + Tailwind CSS 4.3.5 + next-intl 4.17.4.
+> **Live:** https://portofolio.ejcrafts.web.id/ (custom domain GitHub Pages; `https://fahrezahaydar.github.io/` redirect ke sini) · **Repo:** `fahrezahaydar.github.io` (branch `main`) · **Stack:** Next.js 16.5.3 (static export) + React 19.3.1 + TypeScript 6.0.3 + Tailwind CSS 4.3.5 + next-intl 4.17.4.
 > **Catatan:** dokumen ini adalah brief awal; rencana teknis & keputusan lengkap ada di `PLANNING.md`, log konten di `docs/content-decisions.md`, laporan QA di `docs/qa/lighthouse-m6.md`.
 
 ### Perintah
@@ -433,7 +433,7 @@ Salin prompt berikut di session baru bersama README ini:
 | `npm run prepare:images` | Regenerate 30 screenshot AVIF/WebP (480/800/1200), 8 OG image 1200×630, favicon/ikon — sumber raw di `docs/reference/project-assets/` |
 
 ### Environment
-- `SITE_URL` — origin absolut untuk canonical/hreflang/OG/sitemap/JSON-LD (default `https://fahrezahaydar.github.io`).
+- `SITE_URL` — origin absolut untuk canonical/hreflang/OG/sitemap/JSON-LD (default `https://portofolio.ejcrafts.web.id`).
 - `BASE_PATH` — kosong untuk GitHub Pages user site; diisi hanya bila di-host di subpath.
 - Contoh di `.env.example`; tidak ada rahasia di repo. Konfigurasi ada di `next.config.ts`.
 
@@ -448,7 +448,7 @@ Salin prompt berikut di session baru bersama README ini:
 
 ### CI / Deploy
 - `.github/workflows/ci.yml` — untuk push non-`main` & PR: typecheck → lint → format → validate content → unit test → build → install Playwright Chromium → E2E + axe.
-- `.github/workflows/deploy.yml` — push ke `main`: langkah yang sama lalu upload artifact `out/` dan deploy ke GitHub Pages (source: GitHub Actions). URL live: https://fahrezahaydar.github.io/.
+- `.github/workflows/deploy.yml` — push ke `main`: langkah yang sama lalu upload artifact `out/` dan deploy ke GitHub Pages (source: GitHub Actions). URL live: https://portofolio.ejcrafts.web.id/ (custom domain; `public/CNAME`).
 
 ### Sebelum launch (tindakan pemilik)
 - **P3** — review & setujui seluruh copy Bahasa Indonesia (`src/content/id/`, `src/messages/id.json`, glosarium `docs/content-decisions.md` §6).

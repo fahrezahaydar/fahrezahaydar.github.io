@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { expect, test, type APIRequestContext } from '@playwright/test';
 
-const SITE_URL = 'https://fahrezahaydar.github.io';
+const SITE_URL = 'https://portofolio.ejcrafts.web.id';
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -92,9 +92,9 @@ test.describe('structured data — JSON-LD (M6)', () => {
     expect(page.mainEntity['@type']).toBe('ItemList');
     expect(page.mainEntity.numberOfItems).toBe(3);
     expect(page.mainEntity.itemListElement.map((item: Node) => item.url)).toEqual([
-      'https://fahrezahaydar.github.io/en/projects/health-pal/',
-      'https://fahrezahaydar.github.io/en/projects/weatherly/',
-      'https://fahrezahaydar.github.io/en/projects/nutritionist-website/',
+      'https://portofolio.ejcrafts.web.id/en/projects/health-pal/',
+      'https://portofolio.ejcrafts.web.id/en/projects/weatherly/',
+      'https://portofolio.ejcrafts.web.id/en/projects/nutritionist-website/',
     ]);
     expect(byType(nodes, 'BreadcrumbList').itemListElement.map((i: Node) => i.name)).toEqual([
       'Home',
@@ -153,6 +153,7 @@ test.describe('structured data — JSON-LD (M6)', () => {
       'https://github.com/fahrezahaydar/svelte_nutritionist',
       'https://github.com/fahrezahaydar/jaspr_nutritionists',
     ]);
+    // Demo sites stay on GitHub Pages project-site URLs (not the portfolio domain).
     expect(parts.map((part) => part.url)).toEqual([
       'https://fahrezahaydar.github.io/next_nutritionist/',
       'https://fahrezahaydar.github.io/svelte_nutritionist/',

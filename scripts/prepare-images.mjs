@@ -20,6 +20,8 @@ import { en } from '../src/content/en/index.ts';
 import { id } from '../src/content/id/index.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const siteUrl = (process.env.SITE_URL ?? 'https://portofolio.ejcrafts.web.id').replace(/\/+$/, '');
+const siteHost = new URL(siteUrl).host;
 const sourceDir = path.join(root, 'docs/reference/project-assets');
 const screenshotsDir = path.join(root, 'public/images/projects/nutritionist');
 const ogDir = path.join(root, 'public/images/og');
@@ -218,7 +220,7 @@ function buildOgSvg({ eyebrow, title, subtitle }) {
   </g>
 
   <rect x="76" y="546" width="64" height="5" rx="2.5" fill="#2563EB"/>
-  <text x="76" y="592" font-family="Inter, 'Liberation Sans', sans-serif" font-size="22" font-weight="500" fill="#94A3B8">fahrezahaydar.github.io</text>
+  <text x="76" y="592" font-family="Inter, 'Liberation Sans', sans-serif" font-size="22" font-weight="500" fill="#94A3B8">${escapeXml(siteHost)}</text>
 </svg>`;
 }
 

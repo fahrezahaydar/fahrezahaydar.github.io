@@ -17,7 +17,7 @@ jobs:
     name: Typecheck, lint, format, build
     runs-on: ubuntu-latest
     env:
-      SITE_URL: https://fahrezahaydar.github.io
+      SITE_URL: https://portofolio.ejcrafts.web.id
       BASE_PATH: ''
     steps:
       - name: Checkout

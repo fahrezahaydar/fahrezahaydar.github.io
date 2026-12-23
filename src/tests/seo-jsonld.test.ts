@@ -4,7 +4,7 @@ import { id } from '@/content/id';
 import { buildJsonLd } from '@/lib/jsonld';
 import { buildPageMetadata, localizedPath, ogImagePath } from '@/lib/seo';
 
-const SITE_URL = 'https://fahrezahaydar.github.io';
+const SITE_URL = 'https://portofolio.ejcrafts.web.id';
 
 type Graph = { '@type': string; [key: string]: unknown };
 

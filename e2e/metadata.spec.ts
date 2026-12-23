@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const SITE_URL = 'https://fahrezahaydar.github.io';
+const SITE_URL = 'https://portofolio.ejcrafts.web.id';
 
 const EXPECTED_OG: Record<string, Record<string, string>> = {
   '/': { en: 'og-default-en.png', id: 'og-default-id.png' },
